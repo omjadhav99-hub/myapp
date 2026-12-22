@@ -1,0 +1,190 @@
+
+{% extends "services/base.html" %}
+{% load static %}
+
+{% block title %}Registration Successful | AllService{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <span class="success-label">ALLSERVICE</span>
+
+        <h1>Registration Successful!</h1>
+
+        <p class="success-welcome">
+            Welcome to AllService
+        </p>
+
+        <div class="success-account">
+            {{ account_type }}
+        </div>
+
+        <p class="success-message">
+            {{ success_message }}
+        </p>
+
+        <div class="success-note">
+            {{ success_note }}
+        </div>
+
+        <a href="{% url login_url %}" class="success-login-btn">
+            Login Now <span>→</span>
+        </a>
+
+        <a href="{% url 'home' %}" class="success-home-link">
+            Back to Home
+        </a>
+
+        <div class="success-footer">
+            Thank you for joining AllService!
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.success-section {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 18px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(49,87,213,.12), transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(16,185,129,.10), transparent 30%),
+        #f5f7fc;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 42px 35px;
+    background: #fff;
+    border: 1px solid #e5eaf3;
+    border-radius: 25px;
+    box-shadow: 0 25px 75px rgba(16,27,53,.11);
+    text-align: center;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    color: #fff;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 50%;
+    font-size: 42px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(16,185,129,.22);
+}
+
+.success-label {
+    color: #3157d5;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 3px;
+}
+
+.success-card h1 {
+    margin: 13px 0 8px;
+    color: #101b35;
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.success-welcome {
+    color: #68758d;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.success-account {
+    display: inline-block;
+    padding: 9px 18px;
+    color: #3157d5;
+    background: #eef2ff;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.success-message {
+    margin: 22px 0 12px;
+    color: #26344d;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.success-note {
+    margin: 0 0 25px;
+    padding: 14px;
+    color: #68758d;
+    background: #f5f7fc;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.success-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    color: #fff;
+    background: linear-gradient(135deg, #3157d5, #5279f0);
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.success-login-btn:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(49,87,213,.23);
+}
+
+.success-home-link {
+    display: inline-block;
+    margin-top: 19px;
+    color: #68758d;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.success-home-link:hover {
+    color: #3157d5;
+}
+
+.success-footer {
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid #edf0f5;
+    color: #9aa3b3;
+    font-size: 11px;
+}
+
+@media(max-width: 480px) {
+    .success-card {
+        padding: 32px 22px;
+        border-radius: 20px;
+    }
+
+    .success-card h1 {
+        font-size: 24px;
+    }
+}
+</style>
+{% endblock %}

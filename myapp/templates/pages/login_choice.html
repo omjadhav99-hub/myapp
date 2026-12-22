@@ -1,0 +1,166 @@
+
+{% extends 'services/base.html' %}
+
+{% block title %}Choose Login | AllService{% endblock %}
+
+{% block content %}
+<section class="login-choice-section">
+    <div class="login-choice-container">
+
+        <div class="choice-heading">
+            <span>WELCOME TO ALLSERVICE</span>
+            <h1>Choose Your Login</h1>
+            <p>Please select your account type to continue.</p>
+        </div>
+
+        <div class="choice-grid">
+
+            <a href="{% url 'login' %}" class="choice-card">
+                <div class="choice-icon">🛡️</div>
+                <h2>Admin Login</h2>
+                <p>Manage users, bookings and service providers.</p>
+                <strong>Login as Admin →</strong>
+            </a>
+
+            <a href="{% url 'provider_login' %}" class="choice-card">
+                <div class="choice-icon">🧰</div>
+                <h2>Service Provider</h2>
+                <p>Manage your services and customer bookings.</p>
+                <strong>Login as Provider →</strong>
+            </a>
+
+            <a href="{% url 'login' %}" class="choice-card">
+                <div class="choice-icon">👤</div>
+                <h2>Service Taker</h2>
+                <p>Book services and manage your bookings.</p>
+                <strong>Login as Customer →</strong>
+            </a>
+
+        </div>
+
+        <div class="choice-back">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.login-choice-section {
+    min-height: 75vh;
+    padding: 70px 20px;
+    background: #f5f7fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-choice-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.choice-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.choice-heading span {
+    color: #3157d5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.choice-heading h1 {
+    color: #101b35;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.choice-heading p {
+    color: #718096;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 25px;
+    min-height: 255px;
+    background: white;
+    border: 1px solid #e5eaf3;
+    border-radius: 20px;
+    text-decoration: none;
+    box-shadow: 0 12px 35px rgba(16,27,53,.06);
+    transition: .25s ease;
+}
+
+.choice-card:hover {
+    transform: translateY(-7px);
+    border-color: #3157d5;
+    box-shadow: 0 20px 45px rgba(49,87,213,.13);
+}
+
+.choice-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    border-radius: 16px;
+    font-size: 27px;
+}
+
+.choice-card h2 {
+    color: #101b35;
+    font-size: 20px;
+    margin: 22px 0 10px;
+}
+
+.choice-card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.choice-card strong {
+    margin-top: auto;
+    color: #3157d5;
+    font-size: 13px;
+}
+
+.choice-back {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.choice-back a {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media(max-width: 750px) {
+    .choice-grid {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+        margin: auto;
+    }
+
+    .choice-heading h1 {
+        font-size: 29px;
+    }
+}
+</style>
+{% endblock %}

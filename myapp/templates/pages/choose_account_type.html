@@ -1,0 +1,158 @@
+{% extends "services/base.html" %}
+
+{% block content %}
+
+<style>
+.account-section {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: #f8fafc;
+}
+
+.account-container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.account-container h1 {
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.account-container p {
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+.account-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.account-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.account-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.account-card h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.account-card ul {
+    text-align: left;
+    line-height: 2;
+    margin: 20px 0;
+    color: #475569;
+}
+
+.account-btn {
+    display: block;
+    padding: 13px;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.provider-btn {
+    background: #059669;
+}
+
+.account-btn:hover {
+    opacity: 0.85;
+    color: white;
+}
+
+@media(max-width: 650px) {
+    .account-cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="account-section">
+    <div class="account-container">
+
+        <h1>Join AllService</h1>
+
+        <p>Choose how you want to use our platform.</p>
+
+        <div class="account-cards">
+
+            <div class="account-card">
+                <div class="account-icon">🏠</div>
+
+                <h2>Service Taker</h2>
+
+                <p>Book trusted professionals for your home.</p>
+
+                <ul>
+                    <li>Plumbing</li>
+                    <li>Electrical</li>
+                    <li>Home Cleaning</li>
+                    <li>AC Repair</li>
+                    <li>Painting</li>
+                    <li>Carpentry</li>
+                    <li>Appliance Repair</li>
+                    <li>Pest Control</li>
+                    <li>Gardening</li>
+                    <li>CCTV &amp; Security</li>
+                    <li>Water Purifier Service</li>
+                    <li>Home Drainage</li>
+                </ul>
+
+                <a href="{% url 'customer_register' %}"
+                   class="account-btn">
+                    Register as Customer
+                </a>
+            </div>
+
+            <div class="account-card">
+                <div class="account-icon">🛠️</div>
+
+                <h2>Service Provider</h2>
+
+                <p>Register your skills and provide services.</p>
+
+                <ul>
+                    <li>Plumber</li>
+                    <li>Electrician</li>
+                    <li>Cleaning Professional</li>
+                    <li>AC Technician</li>
+                    <li>Painter</li>
+                    <li>Carpenter</li>
+                    <li>Appliance Technician</li>
+                    <li>Pest Control Expert</li>
+                    <li>Gardening Specialist</li>
+                    <li>CCTV &amp; Security Technician</li>
+                    <li>Water Purifier Technician</li>
+                    <li>Home Drainage Specialist</li>
+                </ul>
+
+                <a href="{% url 'provider_register' %}"
+                   class="account-btn provider-btn">
+                    Register as Provider
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

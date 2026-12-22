@@ -1,0 +1,234 @@
+
+{% extends "pages/base.html" %}
+{% block content %}
+
+<style>
+.payment-overlay {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.payment-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    color: #222;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+}
+
+.payment-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.payment-amount {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #16a34a;
+    margin: 25px 0;
+}
+
+.payment-method {
+    padding: 15px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.pay-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #16a34a;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pay-button:hover {
+    background: #15803d;
+}
+
+.cancel-button {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #666;
+    text-decoration: none;
+}
+
+.payment-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-box {
+    background: white;
+    color: #222;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 65px;
+    color: #16a34a;
+}
+
+.modal-pay {
+    width: 100%;
+    padding: 14px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.modal-cancel {
+    margin-top: 12px;
+    width: 100%;
+    padding: 12px;
+    background: #eee;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+
+<div class="payment-overlay">
+    <div class="payment-card">
+
+        <h2>Complete Your Payment</h2>
+        <p style="text-align:center;color:#777;">
+            Confirm your service booking
+        </p>
+
+        <div class="payment-amount">
+            ₹{{ booking.price }}
+        </div>
+
+        <div class="payment-method">
+            <strong>Payment Method</strong>
+            <p style="margin:8px 0 0;">📱 UPI Payment</p>
+            <small>Demo payment simulation</small>
+        </div>
+
+        <p>
+            <strong>Service:</strong> {{ booking.get_service_display }}
+        </p>
+
+        <p>
+            <strong>Work Level:</strong>
+            {{ booking.get_work_scope_display|default:"Standard Work" }}
+        </p>
+
+        {% if booking.description %}
+        <p>
+            <strong>Work Details:</strong> {{ booking.description }}
+        </p>
+        {% endif %}
+
+        <p>
+            <strong>Booking ID:</strong> #{{ booking.id }}
+        </p>
+
+        <button class="pay-button" onclick="openPaymentModal()">
+            Pay ₹{{ booking.price }}
+        </button>
+
+        <a href="{% url 'dashboard' %}" class="cancel-button">
+            Cancel Payment
+        </a>
+
+    </div>
+</div>
+
+<div class="payment-modal" id="paymentModal">
+    <div class="modal-box">
+
+        <h2>Confirm Payment</h2>
+
+        <div style="font-size:32px;margin:20px 0;">
+            📱
+        </div>
+
+        <p>Pay the amount for your booking?</p>
+
+        <div class="payment-amount">
+            ₹{{ booking.price }}
+        </div>
+
+        <form method="POST">
+    {% csrf_token %}
+
+    <div style="text-align:left;margin-bottom:20px;">
+
+        <label for="upi_id" style="display:block;margin-bottom:8px;font-weight:bold;">
+            Demo UPI ID
+        </label>
+
+        <input
+            type="text"
+            name="upi_id"
+            id="upi_id"
+            placeholder="example@upi"
+            required
+            style="width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;"
+        >
+
+        <small style="color:#777;">
+            Enter any demo ID containing @ (example: demo@upi)
+        </small>
+
+    </div>
+
+    <button type="submit" class="modal-pay">
+        Confirm & Pay ₹{{ booking.price }}
+    </button>
+    </form>
+
+        <button onclick="closePaymentModal()" class="modal-cancel">
+            Go Back
+        </button>
+
+    </div>
+</div>
+
+<script>
+function openPaymentModal() {
+    document.getElementById("paymentModal").style.display = "flex";
+}
+
+function closePaymentModal() {
+    document.getElementById("paymentModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("paymentModal");
+
+    if (event.target === modal) {
+        closePaymentModal();
+    }
+}
+</script>
+
+{% endblock %}

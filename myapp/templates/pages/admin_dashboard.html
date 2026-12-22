@@ -1,0 +1,2484 @@
+
+{% extends "services/base.html" %}
+
+{% block content %}
+
+<section class="admin-page">
+    <div class="container">
+
+        <!-- ADMIN HEADER -->
+        <div class="admin-welcome">
+            <div>
+                <span class="eyebrow">ADMIN CONTROL PANEL</span>
+                <h1>Admin Dashboard</h1>
+                <p>Manage service takers, providers and bookings.</p>
+            </div>
+            <span class="admin-label">🛡️ Administrator</span>
+        </div>
+
+        <!-- ADMIN COMPLAINT MANAGEMENT BUTTON -->
+        <div style="margin-bottom:24px; display:flex; justify-content:flex-end;">
+            <a href="{% url 'admin_complaints' %}"
+               style="display:inline-flex; align-items:center; gap:8px; padding:12px 20px; background:#dc3545; color:#fff; text-decoration:none; border-radius:10px; font-weight:800; box-shadow:0 5px 15px rgba(220,53,69,.18);">
+                📝 Manage Complaints
+            </a>
+        </div>
+
+        <!-- DJANGO MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="admin-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- MAIN STATISTICS -->
+        <div class="dashboard-stats">
+
+            <div class="dashboard-stat">
+                <div class="stat-icon purple">👥</div>
+                <p>Total Users</p>
+                <h2>{{ total_users }}</h2>
+                <span>Registered accounts</span>
+            </div>
+
+            <div class="dashboard-stat">
+                <div class="stat-icon blue">📋</div>
+                <p>Total Bookings</p>
+                <h2>{{ total_bookings }}</h2>
+                <span>All service requests</span>
+            </div>
+
+            <div class="dashboard-stat">
+                <div class="stat-icon amber">⏳</div>
+                <p>Pending Bookings</p>
+                <h2>{{ pending_bookings }}</h2>
+                <span>Awaiting action</span>
+            </div>
+
+            <div class="dashboard-stat">
+                <div class="stat-icon green">✓</div>
+                <p>Completed Bookings</p>
+                <h2>{{ completed_bookings }}</h2>
+                <span>Successfully completed</span>
+            </div>
+
+        </div>
+
+        <!-- PREMIUM ADMIN ANALYTICS -->
+        <div class="analytics-section">
+
+            <div class="analytics-heading">
+                <div>
+                    <span class="analytics-eyebrow">PERFORMANCE OVERVIEW</span>
+                    <h2>📊 Service Analytics</h2>
+                    <p>Monitor booking performance and popular services.</p>
+                </div>
+
+                <div class="analytics-live">
+                    <span></span> Live Database
+                </div>
+            </div>
+
+            <div class="analytics-summary">
+                <div class="analytics-mini-card">
+                    <span>Total Active Bookings</span>
+                    <h3>{{ total_bookings }}</h3>
+                    <small>Excluding cancelled bookings</small>
+                </div>
+
+                <div class="analytics-mini-card">
+                    <span>Completion Rate</span>
+                    <h3>{{ completion_rate }}%</h3>
+                    <small>Successfully completed jobs</small>
+                </div>
+
+                <div class="analytics-mini-card">
+                    <span>Popular Services</span>
+                    <h3>{{ popular_services|length }}</h3>
+                    <small>Top service categories</small>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+                    <div class="analytics-card-heading">
+                        <div>
+                            <h3>Booking Overview</h3>
+                            <p>Distribution by booking status</p>
+                        </div>
+                        <span class="chart-icon">◉</span>
+                    </div>
+
+                    <div class="status-chart-wrap">
+                        <canvas id="bookingStatusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="analytics-card-heading">
+                        <div>
+                            <h3>Popular Services</h3>
+                            <p>Top 5 most booked services</p>
+                        </div>
+                        <span class="chart-icon">▥</span>
+                    </div>
+
+                    <div class="popular-chart-wrap">
+                        <canvas id="popularServicesChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {{ status_chart|json_script:"status-chart-data" }}
+        {{ popular_services|json_script:"popular-services-data" }}
+
+        <!-- ====================================== -->
+<!-- REVENUE ANALYTICS - DEMO PAYMENT ONLY -->
+<!-- ====================================== -->
+
+<section class="dashboard-panel extra-analytics-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>₹ Revenue Analytics</h2>
+            <p>Monitor demo UPI payment performance.</p>
+        </div>
+
+        <span class="demo-payment-tag">
+            DEMO PAYMENT
+        </span>
+    </div>
+
+    <div class="revenue-summary-grid">
+
+        <div class="revenue-summary-card">
+            <span>Total Demo Revenue</span>
+
+            <h3>
+                ₹{{ demo_revenue_total|floatformat:2 }}
+            </h3>
+
+            <small>
+                Successful demo payments only
+            </small>
+        </div>
+
+        <div class="revenue-summary-card">
+            <span>Successful Payments</span>
+
+            <h3>
+                {{ demo_paid_count }}
+            </h3>
+
+            <small>
+                Demo UPI transactions
+            </small>
+        </div>
+
+        <div class="revenue-summary-card">
+            <span>Completed Service Value</span>
+
+            <h3>
+                ₹{{ completed_demo_revenue|floatformat:2 }}
+            </h3>
+
+            <small>
+                Paid and completed bookings
+            </small>
+        </div>
+
+        <div class="revenue-summary-card">
+            <span>Awaiting Payment</span>
+
+            <h3>
+                {{ unpaid_booking_count }}
+            </h3>
+
+            <small>
+                Non-cancelled unpaid bookings
+            </small>
+        </div>
+
+    </div>
+
+    <div class="analytics-card revenue-chart-card">
+
+        <div class="analytics-card-heading">
+
+            <div>
+                <h3>Monthly Demo Revenue</h3>
+
+                <p>
+                    Month-wise successful demo payment value
+                </p>
+            </div>
+
+            <span class="chart-icon">₹</span>
+
+        </div>
+
+        <div class="revenue-chart-wrap">
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+        {% if not revenue_chart %}
+            <p class="analytics-empty-note">
+                No successful demo payments available yet.
+            </p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{{ revenue_chart|json_script:"revenue-chart-data" }}
+
+
+<!-- ====================================== -->
+<!-- PROVIDER PERFORMANCE DASHBOARD -->
+<!-- ====================================== -->
+
+<section class="dashboard-panel extra-analytics-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h2>🏆 Provider Performance</h2>
+
+            <p>
+                Compare service providers based on bookings,
+                completed jobs and customer ratings.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="admin-table-wrap">
+
+        <table class="admin-table performance-table">
+
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Provider</th>
+                    <th>Service</th>
+                    <th>Total Jobs</th>
+                    <th>Completed</th>
+                    <th>Pending</th>
+                    <th>Completion</th>
+                    <th>Rating</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in provider_performance %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            #{{ forloop.counter }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ item.name }}
+                        </strong>
+
+                        <small>
+                            @{{ item.username }}
+                        </small>
+                    </td>
+
+                    <td>
+                        {{ item.service }}
+                    </td>
+
+                    <td>
+                        {{ item.total_bookings }}
+                    </td>
+
+                    <td>
+                        <span class="performance-completed">
+                            {{ item.completed_bookings }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ item.pending_bookings }}
+                    </td>
+
+                    <td>
+
+                        <strong>
+                            {{ item.completion_rate }}%
+                        </strong>
+
+                        <div class="performance-progress">
+
+                            <span
+                                style="width: {{ item.completion_rate }}%;">
+                            </span>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <strong>
+                            ★ {{ item.average_rating|floatformat:1 }}
+                        </strong>
+
+                        <small>
+                            {{ item.total_reviews }} review(s)
+                        </small>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8">
+
+                        <div class="empty-state">
+
+                            <h3>No Providers Available</h3>
+
+                            <p>
+                                Provider performance will appear
+                                when providers receive bookings.
+                            </p>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="performance-note">
+        Ranking is based on completed jobs first,
+        followed by customer rating and total assigned bookings.
+        Providers without reviews show 0.0 stars.
+    </p>
+
+</section>
+
+        <!-- USER MANAGEMENT STATISTICS -->
+        <div class="dashboard-panel user-management-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>👥 User Management</h2>
+                    <p>Manage service takers and service providers.</p>
+                </div>
+            </div>
+
+            <div class="user-stats-grid">
+
+                <div class="user-stat-card">
+                    <span>Total Service Takers</span>
+                    <h2>{{ total_service_takers }}</h2>
+                    <small>Customer accounts</small>
+                </div>
+
+                <div class="user-stat-card">
+                    <span>Total Service Providers</span>
+                    <h2>{{ total_providers }}</h2>
+                    <small>Provider accounts</small>
+                </div>
+
+                <div class="user-stat-card">
+                    <span>Active Users</span>
+                    <h2>{{ active_users }}</h2>
+                    <small>Currently active accounts</small>
+                </div>
+
+                <div class="user-stat-card">
+                    <span>Blocked Users</span>
+                    <h2>{{ blocked_users }}</h2>
+                    <small>Inactive accounts</small>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SERVICE TAKER MANAGEMENT -->
+        <div class="dashboard-panel user-management-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>👤 Service Takers</h2>
+                    <p>View customer accounts and control account access.</p>
+                </div>
+                <span class="admin-count">
+                    {{ total_service_takers }} Users
+                </span>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table user-management-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Joined Date</th>
+                            <th>Account Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for account in service_takers %}
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {% if account.first_name %}
+                                        {{ account.first_name }} {{ account.last_name }}
+                                    {% else %}
+                                        {{ account.username }}
+                                    {% endif %}
+                                </strong>
+                                <small>@{{ account.username }}</small>
+                            </td>
+
+                            <td>{{ account.email|default:"Not provided" }}</td>
+
+                            <td>{{ account.date_joined|date:"d M Y" }}</td>
+
+                            <td>
+                                {% if account.is_active %}
+                                    <span class="user-status active">● Active</span>
+                                {% else %}
+                                    <span class="user-status blocked">● Blocked</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <form method="post"
+                                      action="{% url 'toggle_user_access' account.id %}"
+                                      onsubmit="return confirm('Are you sure you want to change this account status?');">
+                                    {% csrf_token %}
+
+                                    {% if account.is_active %}
+                                        <button type="submit"
+                                                class="user-action-btn block-btn">
+                                            Block User
+                                        </button>
+                                    {% else %}
+                                        <button type="submit"
+                                                class="user-action-btn unblock-btn">
+                                            Unblock User
+                                        </button>
+                                    {% endif %}
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <h3>No Service Takers Found</h3>
+                                    <p>Registered customers will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- SERVICE PROVIDER MANAGEMENT -->
+        <div class="dashboard-panel user-management-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>👷 Service Providers</h2>
+                    <p>Manage provider accounts, approval and access.</p>
+                </div>
+                <span class="admin-count">
+                    {{ total_providers }} Providers
+                </span>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table user-management-table">
+
+                    <thead>
+                        <tr>
+                            <th>Provider</th>
+                            <th>Contact</th>
+                            <th>Service</th>
+                            <th>Approval</th>
+                            <th>Account</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for provider in providers %}
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {% if provider.user.first_name %}
+                                        {{ provider.user.first_name }} {{ provider.user.last_name }}
+                                    {% else %}
+                                        {{ provider.user.username }}
+                                    {% endif %}
+                                </strong>
+                                <small>@{{ provider.user.username }}</small>
+                            </td>
+
+                            <td>
+                                {{ provider.user.email|default:"No email" }}
+                                <small>{{ provider.phone }}</small>
+                            </td>
+
+                            <td>{{ provider.get_service_display }}</td>
+
+                            <td>
+                                {% if provider.approval_status == "approved" %}
+                                    <span class="user-status active">Approved</span>
+                                {% elif provider.approval_status == "rejected" %}
+                                    <span class="user-status blocked">Rejected</span>
+                                {% else %}
+                                    <span class="user-status pending">Pending</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if provider.user.is_active %}
+                                    <span class="user-status active">Active</span>
+                                {% else %}
+                                    <span class="user-status blocked">Blocked</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="user-action-group">
+
+                                    {% if provider.approval_status != "approved" %}
+                                        <form method="post"
+                                              action="{% url 'update_provider_approval' provider.id %}">
+                                            {% csrf_token %}
+                                            <input type="hidden"
+                                                   name="approval_status"
+                                                   value="approved">
+                                            <button type="submit"
+                                                    class="user-action-btn approve-btn">
+                                                Approve
+                                            </button>
+                                        </form>
+                                    {% endif %}
+
+                                    {% if provider.approval_status != "rejected" %}
+                                        <form method="post"
+                                              action="{% url 'update_provider_approval' provider.id %}"
+                                              onsubmit="return confirm('Are you sure you want to reject this provider?');">
+                                            {% csrf_token %}
+                                            <input type="hidden"
+                                                   name="approval_status"
+                                                   value="rejected">
+                                            <button type="submit"
+                                                    class="user-action-btn reject-btn">
+                                                Reject
+                                            </button>
+                                        </form>
+                                    {% endif %}
+
+                                    <form method="post"
+                                          action="{% url 'toggle_user_access' provider.user.id %}"
+                                          onsubmit="return confirm('Are you sure you want to change this provider account status?');">
+                                        {% csrf_token %}
+
+                                        {% if provider.user.is_active %}
+                                            <button type="submit"
+                                                    class="user-action-btn block-btn">
+                                                Block
+                                            </button>
+                                        {% else %}
+                                            <button type="submit"
+                                                    class="user-action-btn unblock-btn">
+                                                Unblock
+                                            </button>
+                                        {% endif %}
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <h3>No Providers Found</h3>
+                                    <p>Provider registrations will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- PENDING PROVIDER APPROVAL -->
+        <div class="dashboard-panel provider-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>⏳ Pending Provider Approvals</h2>
+                    <p>Review new provider registrations.</p>
+                </div>
+
+                <span class="admin-count">
+                    {{ pending_providers|length }} Pending
+                </span>
+            </div>
+
+            <div class="provider-grid">
+
+                {% for provider in pending_providers %}
+
+                <div class="provider-card">
+
+                    <div class="provider-card-header">
+                        <div class="provider-avatar">👤</div>
+
+                        <div>
+                            <h3>
+                                {{ provider.user.get_full_name|default:provider.user.username }}
+                            </h3>
+                            <span class="provider-pending">Pending Approval</span>
+                        </div>
+                    </div>
+
+                    <div class="provider-details">
+                        <p><strong>Username:</strong> {{ provider.user.username }}</p>
+                        <p><strong>Email:</strong> {{ provider.user.email }}</p>
+                        <p><strong>Phone:</strong> {{ provider.phone }}</p>
+                        <p><strong>Service:</strong> {{ provider.get_service_display }}</p>
+                        <p><strong>Address:</strong> {{ provider.address }}</p>
+                    </div>
+
+                    <div class="provider-actions">
+
+                        <form method="post"
+                              action="{% url 'update_provider_approval' provider.id %}">
+                            {% csrf_token %}
+                            <input type="hidden"
+                                   name="approval_status"
+                                   value="approved">
+                            <button type="submit" class="btn-approve">
+                                ✓ Approve Provider
+                            </button>
+                        </form>
+
+                        <form method="post"
+                              action="{% url 'update_provider_approval' provider.id %}">
+                            {% csrf_token %}
+                            <input type="hidden"
+                                   name="approval_status"
+                                   value="rejected">
+                            <button type="submit" class="btn-reject">
+                                ✕ Reject Provider
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="empty-state provider-empty">
+                    <div class="empty-icon">✓</div>
+                    <h3>No Pending Providers</h3>
+                    <p>New provider registrations will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <!-- ALL SERVICE BOOKINGS -->
+        <div class="dashboard-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>📋 All Service Bookings</h2>
+                    <p>Review requests, assign providers and update booking status.</p>
+                </div>
+            </div>
+
+            <!-- BOOKING FILTERS -->
+            <div class="booking-filter-panel">
+
+                <form method="get" class="booking-filter-form">
+
+                    <div class="filter-search">
+                        <label>Search Booking</label>
+                        <input
+                            type="text"
+                            name="search"
+                            value="{{ search_query }}"
+                            placeholder="Booking ID, customer, phone, email..."
+                        >
+                    </div>
+
+                    <div class="filter-field">
+                        <label>Booking Status</label>
+                        <select name="status">
+                            <option value="all"
+                                {% if status_filter == "all" %}selected{% endif %}>
+                                All Active Bookings
+                            </option>
+
+                            {% for value, label in status_choices %}
+                            <option value="{{ value }}"
+                                {% if status_filter == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label>Service Type</label>
+                        <select name="service">
+                            <option value="all"
+                                {% if service_filter == "all" %}selected{% endif %}>
+                                All Services
+                            </option>
+
+                            {% for value, label in service_choices %}
+                            <option value="{{ value }}"
+                                {% if service_filter == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label>Assigned Provider</label>
+                        <select name="provider">
+                            <option value="all">All Providers</option>
+
+                            <option value="unassigned"
+                                {% if provider_filter == "unassigned" %}selected{% endif %}>
+                                Not Assigned
+                            </option>
+
+                            {% for provider in providers %}
+                            <option value="{{ provider.id }}"
+                                {% if provider_filter == provider.id|stringformat:"s" %}selected{% endif %}>
+                                {{ provider.user.username }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label>From Date</label>
+                        <input
+                            type="date"
+                            name="date_from"
+                            value="{{ date_from }}"
+                        >
+                    </div>
+
+                    <div class="filter-field">
+                        <label>To Date</label>
+                        <input
+                            type="date"
+                            name="date_to"
+                            value="{{ date_to }}"
+                        >
+                    </div>
+
+                    <div class="filter-field">
+                        <label>Sort By</label>
+                        <select name="sort">
+                            <option value="newest"
+                                {% if sort_by == "newest" %}selected{% endif %}>
+                                Newest Booking First
+                            </option>
+
+                            <option value="oldest"
+                                {% if sort_by == "oldest" %}selected{% endif %}>
+                                Oldest Booking First
+                            </option>
+
+                            <option value="service_date"
+                                {% if sort_by == "service_date" %}selected{% endif %}>
+                                Upcoming Service Date First
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="filter-apply-btn">
+                            <span>⌕</span> Apply Filters
+                        </button>
+
+                        <a href="{% url 'admin_dashboard' %}"
+                           class="filter-reset-btn">
+                            Reset
+                        </a>
+                    </div>
+
+                </form>
+
+                <div class="filter-result-count">
+                    Showing <strong>{{ filtered_booking_count }}</strong> booking(s)
+                </div>
+
+            </div>
+
+            <!-- BOOKINGS TABLE -->
+            <div class="admin-table-wrap">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Booking No.</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Date &amp; Time</th>
+                            <th>Price</th>
+                            <th>Assigned Provider</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in recent_bookings %}
+                        <tr>
+
+                            <td>
+                                <strong>#{{ booking.id }}</strong>
+                            </td>
+
+                            <td>
+                                <strong>{{ booking.customer_name }}</strong>
+                                <small>{{ booking.user.username }}</small>
+                                <small>{{ booking.phone }}</small>
+                                <small>{{ booking.email|default:"Not provided" }}</small>
+                            </td>
+
+                            <td>
+                                {{ booking.get_service_display }}
+                                <small>{{ booking.get_work_scope_display|default:"Standard Work" }}</small>
+                                {% if booking.description %}
+                                    <small>{{ booking.description|truncatechars:60 }}</small>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <strong>{{ booking.booking_date|date:"d M Y" }}</strong>
+                                <small>{{ booking.booking_time|time:"h:i A" }}</small>
+                            </td>
+
+                            <td>
+                                <strong>₹{{ booking.price }}</strong>
+                            </td>
+
+                            <td>
+                                {% if booking.assigned_provider %}
+                                    <strong>{{ booking.assigned_provider.user.username }}</strong>
+                                    <small>📞 {{ booking.assigned_provider.phone }}</small>
+                                {% else %}
+                                    <span class="not-assigned">Not Assigned</span>
+                                {% endif %}
+
+                                <form method="post"
+                                      action="{% url 'assign_booking' booking.id %}"
+                                      class="assign-provider-form">
+                                    {% csrf_token %}
+
+                                    <select name="provider_id" required>
+                                        <option value="">Select Provider</option>
+
+                                        {% for provider in booking.eligible_providers %}
+                                            <option value="{{ provider.id }}"
+                                                {% if booking.assigned_provider_id == provider.id %}selected{% endif %}>
+                                                {{ provider.user.username }} ({{ provider.get_service_display }})
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+
+                                    <button type="submit" class="btn-assign">
+                                        {% if booking.assigned_provider %}Reassign{% else %}Assign{% endif %}
+                                    </button>
+                                </form>
+                            </td>
+
+                            <td>
+                                <span class="status-badge status-{{ booking.status }}">
+                                    {{ booking.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <form method="post"
+                                      action="{% url 'update_booking_status' booking.id %}"
+                                      class="status-update-form">
+                                    {% csrf_token %}
+
+                                    <select name="status" required>
+                                        {% for value, label in status_choices %}
+                                            {% if value != "cancelled" %}
+                                                <option value="{{ value }}"
+                                                    {% if booking.status == value %}selected{% endif %}>
+                                                    {{ label }}
+                                                </option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+
+                                    <button type="submit" class="btn btn-small">
+                                        Save
+                                    </button>
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📋</div>
+                                    <h3>No Bookings Found</h3>
+                                    <p>No bookings match the selected filters.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PAGINATION -->
+            {% if recent_bookings.has_other_pages %}
+            <div class="booking-pagination">
+
+                {% if recent_bookings.has_previous %}
+                    <a href="?search={{ search_query|urlencode }}&status={{ status_filter|urlencode }}&service={{ service_filter|urlencode }}&provider={{ provider_filter|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&sort={{ sort_by|urlencode }}&page={{ recent_bookings.previous_page_number }}">
+                        ← Previous
+                    </a>
+                {% else %}
+                    <span class="disabled">← Previous</span>
+                {% endif %}
+
+                <span class="page-info">
+                    Page {{ recent_bookings.number }} of {{ recent_bookings.paginator.num_pages }}
+                </span>
+
+                {% if recent_bookings.has_next %}
+                    <a href="?search={{ search_query|urlencode }}&status={{ status_filter|urlencode }}&service={{ service_filter|urlencode }}&provider={{ provider_filter|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&sort={{ sort_by|urlencode }}&page={{ recent_bookings.next_page_number }}">
+                        Next →
+                    </a>
+                {% else %}
+                    <span class="disabled">Next →</span>
+                {% endif %}
+
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+
+/* =========================================
+   ALLSERVICE PREMIUM ADMIN DASHBOARD
+========================================= */
+
+.admin-page {
+    --ad-ink: #172554;
+    --ad-text: #334155;
+    --ad-muted: #718096;
+    --ad-primary: #3157d5;
+    --ad-border: #e5eaf3;
+    background: #f4f6fb;
+    min-height: 100vh;
+    padding: 32px 18px 55px;
+    color: var(--ad-text);
+}
+
+.admin-page > .container {
+    width: min(1450px, 100%);
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.admin-welcome {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px 36px;
+    margin-bottom: 26px;
+    border-radius: 22px;
+    color: #fff;
+    background: linear-gradient(120deg, #172554, #263f91, #3157d5);
+    box-shadow: 0 16px 36px rgba(31,55,120,.17);
+}
+
+.admin-welcome::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -70px;
+    top: -155px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+                0 0 0 58px rgba(255,255,255,.025);
+}
+
+.admin-welcome > div,
+.admin-label {
+    position: relative;
+    z-index: 1;
+}
+
+.admin-welcome .eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #c8d5ff;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.admin-welcome h1 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: clamp(25px, 3vw, 35px);
+    font-weight: 850;
+}
+
+.admin-welcome p {
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+}
+
+.admin-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* MESSAGES */
+
+.admin-message {
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.admin-message.success {
+    color: #087443;
+    background: #e7f8ef;
+}
+
+.admin-message.error {
+    color: #b42318;
+    background: #fff0ee;
+}
+
+.admin-message.warning {
+    color: #946000;
+    background: #fff5dc;
+}
+
+/* MAIN STATISTICS */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 26px;
+}
+
+.dashboard-stat {
+    padding: 22px;
+    border: 1px solid #e5eaf3;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(26,43,86,.055);
+    transition: .2s ease;
+}
+
+.dashboard-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(26,43,86,.10);
+}
+
+.dashboard-stat .stat-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 15px;
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.stat-icon.purple { background: #f0eaff; }
+.stat-icon.blue { background: #e8f0ff; }
+.stat-icon.amber { background: #fff4dc; }
+.stat-icon.green { background: #e5f8ee; }
+
+.dashboard-stat p {
+    margin: 0 0 8px;
+    color: #718096;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dashboard-stat h2 {
+    margin: 0 0 7px;
+    color: #172554;
+    font-size: 30px;
+    font-weight: 850;
+}
+
+.dashboard-stat > span {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+/* PANELS */
+
+.dashboard-panel {
+    min-width: 0;
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #e5eaf3;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(26,43,86,.05);
+}
+
+.provider-panel,
+.user-management-panel {
+    margin-top: 26px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 0 0 6px;
+    color: #172554;
+    font-size: 19px;
+    font-weight: 850;
+}
+
+.panel-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+}
+
+.admin-count {
+    padding: 8px 13px;
+    color: #3157b7;
+    background: #edf2ff;
+    border: 1px solid #dce5ff;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+/* USER STATISTICS */
+
+.user-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.user-stat-card {
+    padding: 20px;
+    border: 1px solid #e5eaf3;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff, #f7f8ff);
+    transition: .2s ease;
+}
+
+.user-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(30,50,90,.08);
+}
+
+.user-stat-card span {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.user-stat-card h2 {
+    margin: 10px 0 5px;
+    color: #172554;
+    font-size: 29px;
+    font-weight: 850;
+}
+
+.user-stat-card small {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+/* TABLES */
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5eaf3;
+    border-radius: 13px;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 940px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+}
+
+.user-management-table {
+    min-width: 900px;
+}
+
+.admin-table thead th {
+    padding: 14px 15px;
+    color: #596780;
+    background: #f5f7fc;
+    border-bottom: 1px solid #e5eaf3;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .65px;
+    text-transform: uppercase;
+}
+
+.admin-table tbody td {
+    padding: 15px;
+    color: #334155;
+    border-bottom: 1px solid #edf0f6;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table tbody tr:hover {
+    background: #f9faff;
+}
+
+.admin-table td strong,
+.admin-table td small {
+    display: block;
+}
+
+.admin-table td strong {
+    color: #26344d;
+    font-weight: 800;
+}
+
+.admin-table td small {
+    margin-top: 5px;
+    color: #8995a9;
+    font-size: 10px;
+}
+
+/* STATUS */
+
+.user-status,
+.status-badge,
+.provider-pending {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.user-status.active {
+    color: #087443;
+    background: #e7f8ef;
+}
+
+.user-status.blocked {
+    color: #b42318;
+    background: #fff0ee;
+}
+
+.user-status.pending,
+.provider-pending {
+    color: #946000;
+    background: #fff5dc;
+}
+
+.status-badge {
+    color: #3157b7;
+    background: #edf2ff;
+}
+
+.status-pending {
+    color: #946000;
+    background: #fff5dc;
+}
+
+.status-confirmed {
+    color: #3157b7;
+    background: #edf2ff;
+}
+
+.status-completed {
+    color: #087443;
+    background: #e7f8ef;
+}
+
+.status-cancelled {
+    color: #b42318;
+    background: #fff0ee;
+}
+
+/* ACTION BUTTONS */
+
+.user-action-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    min-width: 145px;
+}
+
+.user-action-group form,
+.user-management-table td form {
+    margin: 0;
+}
+
+.user-action-btn,
+.btn-approve,
+.btn-reject,
+.btn-assign,
+.status-update-form .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .18s ease;
+    white-space: nowrap;
+}
+
+.user-action-btn:hover,
+.btn-approve:hover,
+.btn-reject:hover,
+.btn-assign:hover,
+.status-update-form .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(.96);
+}
+
+.block-btn,
+.reject-btn {
+    color: #b42318;
+    background: #fff0ee;
+    border-color: #ffd4d0;
+}
+
+.block-btn:hover,
+.reject-btn:hover {
+    color: #fff;
+    background: #c9362b;
+}
+
+.unblock-btn {
+    color: #087443;
+    background: #e7f8ef;
+    border-color: #c7efd7;
+}
+
+.unblock-btn:hover {
+    color: #fff;
+    background: #13834f;
+}
+
+.approve-btn,
+.btn-approve {
+    color: #fff;
+    background: #15945b;
+}
+
+.approve-btn:hover,
+.btn-approve:hover {
+    background: #087443;
+}
+
+/* PROVIDER CARDS */
+
+.provider-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.provider-card {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #e5eaf3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(26,43,86,.035);
+}
+
+.provider-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+.provider-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #edf2ff;
+    font-size: 21px;
+}
+
+.provider-card-header h3 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.provider-details {
+    padding: 14px;
+    border-radius: 11px;
+    background: #f7f9fd;
+}
+
+.provider-details p {
+    margin: 8px 0;
+    color: #68758c;
+    font-size: 11px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.provider-details strong {
+    color: #26344d;
+}
+
+.provider-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.provider-actions form {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.provider-actions .btn-approve,
+.provider-actions .btn-reject {
+    width: 100%;
+    min-height: 40px;
+}
+
+.btn-reject {
+    color: #b42318;
+    background: #fff0ee;
+    border: 1px solid #ffd4d0;
+}
+
+.provider-empty {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* BOOKING FORMS */
+
+.assign-provider-form,
+.status-update-form {
+    min-width: 115px;
+    margin-top: 8px;
+}
+
+.assign-provider-form select,
+.status-update-form select {
+    width: 100%;
+    min-height: 35px;
+    padding: 7px 9px;
+    border: 1px solid #dce3ef;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #334155;
+    font-size: 11px;
+}
+
+.assign-provider-form select:focus,
+.status-update-form select:focus {
+    border-color: #7891e8;
+    box-shadow: 0 0 0 3px rgba(49,87,213,.1);
+}
+
+.btn-assign {
+    width: 100%;
+    margin-top: 7px;
+    color: #fff;
+    background: #3157d5;
+}
+
+.status-update-form .btn {
+    margin-top: 7px;
+    color: #fff;
+    background: #3157d5;
+}
+
+.not-assigned {
+    display: inline-block;
+    color: #946000;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.assigned-provider {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 120px;
+}
+
+.assigned-provider strong {
+    color: #26344d;
+    font-size: 12px;
+}
+
+.assigned-provider a {
+    color: #3157d5;
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.assigned-provider a:hover {
+    text-decoration: underline;
+}
+
+/* EMPTY STATES */
+
+.empty-state {
+    padding: 30px 18px;
+    color: #718096;
+    text-align: center;
+    border: 1px dashed #cbd5e1;
+    border-radius: 13px;
+    background: #fafbff;
+}
+
+.empty-state h3 {
+    margin: 0 0 7px;
+    color: #172554;
+    font-size: 15px;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.empty-icon {
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .dashboard-stats,
+    .user-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .admin-page {
+        padding: 18px 11px 35px;
+    }
+
+    .admin-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 24px 21px;
+        border-radius: 17px;
+    }
+
+    .dashboard-panel {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .provider-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table {
+        min-width: 900px;
+    }
+
+    .provider-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 460px) {
+    .dashboard-stats,
+    .user-stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .dashboard-stat,
+    .user-stat-card {
+        padding: 15px;
+        border-radius: 13px;
+    }
+
+    .dashboard-stat h2,
+    .user-stat-card h2 {
+        font-size: 24px;
+    }
+
+    .dashboard-stat .stat-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .provider-card {
+        padding: 15px;
+    }
+
+    .admin-count {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 340px) {
+    .dashboard-stats,
+    .user-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* BOOKING FILTER PANEL */
+
+.booking-filter-panel {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border: 1px solid #e5eaf3;
+    border-radius: 10px;
+    background: #f9faff;
+}
+
+.booking-filter-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.booking-filter-form label {
+    display: block;
+    margin-bottom: 4px;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.booking-filter-form input,
+.booking-filter-form select {
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 8px;
+    border: 1px solid #dce3ef;
+    border-radius: 6px;
+    outline: none;
+    background: #fff;
+    color: #334155;
+    font-size: 11px;
+    box-sizing: border-box;
+}
+
+.booking-filter-form input:focus,
+.booking-filter-form select:focus {
+    border-color: #3157d5;
+    box-shadow: 0 0 0 2px rgba(49,87,213,.08);
+}
+
+.filter-actions {
+    display: flex;
+    align-items: end;
+    gap: 7px;
+}
+
+.filter-apply-btn,
+.filter-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.filter-apply-btn {
+    color: #fff;
+    background: #3157d5;
+}
+
+.filter-reset-btn {
+    color: #475569;
+    background: #e9edf5;
+}
+
+.filter-apply-btn:hover {
+    background: #2445b5;
+}
+
+.filter-reset-btn:hover {
+    background: #dce3ef;
+}
+
+.filter-result-count {
+    margin-top: 8px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.filter-result-count strong {
+    color: #172554;
+}
+
+/* BOOKING PAGINATION */
+
+.booking-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.booking-pagination a,
+.booking-pagination span {
+    padding: 7px 11px;
+    border: 1px solid #e1e7f0;
+    border-radius: 7px;
+    color: #3157d5;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.booking-pagination .page-info {
+    color: #475569;
+    background: #f5f7fc;
+}
+
+.booking-pagination .disabled {
+    color: #a0a8b5;
+    cursor: not-allowed;
+}
+
+@media(max-width: 850px) {
+    .booking-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 500px) {
+    .booking-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .filter-apply-btn,
+    .filter-reset-btn {
+        flex: 1;
+    }
+
+    .booking-pagination {
+        gap: 7px;
+    }
+}
+
+/* PREMIUM ADMIN ANALYTICS */
+
+.analytics-section {
+    margin: 26px 0;
+    padding: 25px;
+    border: 1px solid #e5eaf3;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(26,43,86,.05);
+}
+
+.analytics-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.analytics-eyebrow {
+    color: #3157d5;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.analytics-heading h2 {
+    margin: 6px 0;
+    color: #172554;
+    font-size: 21px;
+    font-weight: 850;
+}
+
+.analytics-heading p,
+.analytics-card-heading p {
+    margin: 0;
+    color: #8995a9;
+    font-size: 12px;
+}
+
+.analytics-live {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #d5f1e1;
+    border-radius: 30px;
+    background: #edfaf3;
+    color: #087443;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.analytics-live span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a36a;
+}
+
+.analytics-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.analytics-mini-card {
+    padding: 17px;
+    border: 1px solid #e8edf5;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #f8faff, #fff);
+}
+
+.analytics-mini-card span {
+    color: #718096;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.analytics-mini-card h3 {
+    margin: 8px 0 4px;
+    color: #172554;
+    font-size: 27px;
+    font-weight: 850;
+}
+
+.analytics-mini-card small {
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.analytics-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5eaf3;
+    border-radius: 15px;
+    background: #fff;
+}
+
+.analytics-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.analytics-card-heading h3 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.chart-icon {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    background: #edf2ff;
+    color: #3157d5;
+    font-size: 21px;
+}
+
+.status-chart-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    height: 250px;
+    margin: 0 auto;
+}
+
+.popular-chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+@media(max-width: 760px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 500px) {
+    .analytics-section {
+        padding: 16px;
+    }
+
+    .analytics-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-mini-card {
+        padding: 14px;
+    }
+}
+
+/* ======================================
+   REVENUE ANALYTICS
+====================================== */
+
+.extra-analytics-panel {
+    margin-top: 25px;
+}
+
+.demo-payment-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: #fff4df;
+    color: #a56808;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 0.8px;
+}
+
+.revenue-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.revenue-summary-card {
+    padding: 20px;
+    border: 1px solid #e5eaf3;
+    border-radius: 15px;
+    background: #fff;
+    min-width: 0;
+}
+
+.revenue-summary-card span {
+    color: #718096;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.revenue-summary-card h3 {
+    margin: 10px 0 6px;
+    color: #172554;
+    font-size: 25px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.revenue-summary-card small {
+    display: block;
+    margin-top: 5px;
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+.revenue-chart-card {
+    margin-top: 0;
+}
+
+.revenue-chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 270px;
+}
+
+.analytics-empty-note,
+.performance-note {
+    margin: 12px 0 0;
+    color: #8995a9;
+    font-size: 11px;
+}
+
+
+/* ======================================
+   PROVIDER PERFORMANCE
+====================================== */
+
+.performance-table td small {
+    display: block;
+    margin-top: 5px;
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+.performance-completed {
+    color: #0b8b58;
+    font-weight: 850;
+}
+
+.performance-progress {
+    width: 90px;
+    height: 6px;
+    margin-top: 7px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #edf0f6;
+}
+
+.performance-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        #3157d5,
+        #16a36a
+    );
+}
+
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media(max-width: 900px) {
+
+    .revenue-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media(max-width: 560px) {
+
+    .revenue-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .demo-payment-tag {
+        white-space: normal;
+    }
+
+    .revenue-chart-wrap {
+        height: 230px;
+    }
+
+}
+
+</style>
+
+<!-- CHART.JS LIBRARY: LOAD ONLY ONCE -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- ANALYTICS CHARTS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const statusElement = document.getElementById("status-chart-data");
+    const serviceElement = document.getElementById("popular-services-data");
+
+    const statusCanvas = document.getElementById("bookingStatusChart");
+    const serviceCanvas = document.getElementById("popularServicesChart");
+
+    if (!statusElement || !serviceElement) {
+        console.error("Analytics JSON data not found.");
+        return;
+    }
+
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js library is not loaded.");
+        return;
+    }
+
+    let statusData = [];
+    let serviceData = [];
+
+    try {
+        statusData = JSON.parse(statusElement.textContent);
+        serviceData = JSON.parse(serviceElement.textContent);
+    } catch (error) {
+        console.error("Analytics data could not be read:", error);
+        return;
+    }
+
+    // BOOKING STATUS DOUGHNUT CHART
+    if (statusCanvas) {
+
+        new Chart(statusCanvas, {
+            type: "doughnut",
+
+            data: {
+                labels: statusData.map(item => item.label),
+
+                datasets: [{
+                    data: statusData.map(item => item.count),
+
+                    backgroundColor: [
+                        "#3157d5",
+                        "#f2ad45",
+                        "#16a36a",
+                        "#e05252"
+                    ],
+
+                    borderWidth: 0,
+                    hoverOffset: 7
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "70%",
+
+                plugins: {
+                    legend: {
+                        position: "bottom",
+
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: "circle",
+                            padding: 17,
+                            color: "#596780",
+
+                            font: {
+                                size: 11,
+                                weight: "600"
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // POPULAR SERVICES BAR CHART
+    if (serviceCanvas) {
+
+        new Chart(serviceCanvas, {
+            type: "bar",
+
+            data: {
+                labels: serviceData.map(item => item.name),
+
+                datasets: [{
+                    label: "Bookings",
+                    data: serviceData.map(item => item.count),
+
+                    backgroundColor: [
+                        "#3157d5",
+                        "#5475e0",
+                        "#7892e9",
+                        "#9aadef",
+                        "#bdc9f5"
+                    ],
+
+                    borderRadius: 7,
+                    borderSkipped: false,
+                    barThickness: 22
+                }]
+            },
+
+            options: {
+                indexAxis: "y",
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    x: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0,
+                            color: "#8995a9"
+                        },
+
+                        grid: {
+                            color: "#edf0f6"
+                        }
+                    },
+
+                    y: {
+                        ticks: {
+                            color: "#596780",
+
+                            font: {
+                                size: 11,
+                                weight: "600"
+                            }
+                        },
+
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+        // ======================================
+    // MONTHLY REVENUE CHART
+    // ======================================
+
+    const revenueElement = document.getElementById(
+        "revenue-chart-data"
+    );
+
+    const revenueCanvas = document.getElementById(
+        "revenueChart"
+    );
+
+    if (
+        revenueElement &&
+        revenueCanvas &&
+        typeof Chart !== "undefined"
+    ) {
+
+        try {
+
+            const revenueData = JSON.parse(
+                revenueElement.textContent
+            );
+
+            new Chart(revenueCanvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: revenueData.map(
+                        item => item.month
+                    ),
+
+                    datasets: [{
+
+                        label: "Demo Revenue (₹)",
+
+                        data: revenueData.map(
+                            item => item.amount
+                        ),
+
+                        borderColor: "#3157d5",
+
+                        backgroundColor:
+                            "rgba(49,87,213,0.12)",
+
+                        fill: true,
+
+                        tension: 0.35,
+
+                        borderWidth: 3,
+
+                        pointRadius: 5,
+
+                        pointHoverRadius: 7
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+                            display: true,
+                            position: "top"
+                        }
+
+                    },
+
+                    scales: {
+
+                        y: {
+                            beginAtZero: true
+                        }
+
+                    }
+
+                }
+
+            });
+
+        } catch (error) {
+
+            console.error(
+                "Revenue chart data error:",
+                error
+            );
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

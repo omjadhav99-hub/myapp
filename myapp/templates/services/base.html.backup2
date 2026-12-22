@@ -1,0 +1,143 @@
+﻿```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AllService{% endblock %}</title>
+
+    <meta name="description"
+          content="Book trusted home service professionals with AllService.">
+
+    <link rel="stylesheet"
+          href="{% static 'services/css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="{% url 'home' %}" class="logo">
+                All<span>Service</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'services_list' %}">Services</a>
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </nav>
+
+            <div class="nav-buttons">
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'dashboard' %}"
+                       class="btn btn-outline">
+                        Dashboard
+                    </a>
+
+                    <form method="post"
+                          action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Logout
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="btn btn-outline">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}"
+                       class="btn btn-primary">
+                        Sign Up
+                    </a>
+
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- DJANGO MESSAGES -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- PAGE CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+                <a href="{% url 'home' %}"
+                   class="logo footer-logo">
+                    All<span>Service</span>
+                </a>
+
+                <p>
+                    Your trusted platform for everyday
+                    home service needs.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'services_list' %}">Services</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>My Account</h4>
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} AllService.
+                All rights reserved.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <script src="{% static 'services/js/script.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
+```

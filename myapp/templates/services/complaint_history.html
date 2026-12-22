@@ -1,0 +1,908 @@
+{% extends "services/base.html" %}
+
+{% block title %}Complaint History | AllService{% endblock %}
+
+{% block content %}
+
+<div class="complaint-page">
+    <div class="complaint-page-container">
+
+        <!-- HEADER -->
+        <div class="complaint-page-header">
+
+            <a href="{% url 'my_bookings' %}" class="back-btn">
+                ← Back to My Bookings
+            </a>
+
+            <span class="complaint-label">
+                CUSTOMER SUPPORT
+            </span>
+
+            <h1>Complaint History</h1>
+
+            <p>
+                Track your complaints and review responses
+                from our support team.
+            </p>
+
+        </div>
+
+        <!-- BOOKING INFORMATION -->
+        <div class="booking-info-card">
+
+            <div class="booking-info-header">
+                <div>
+                    <span class="booking-info-label">BOOKING ID</span>
+                    <h2>#{{ booking.id }}</h2>
+                </div>
+
+                <span class="status-badge status-{{ booking.status|lower }}">
+                    {{ booking.get_status_display|default:booking.status }}
+                </span>
+            </div>
+
+            <div class="booking-info-grid">
+
+                <div class="booking-info-item">
+                    <span>Service</span>
+                    <strong>{{ booking.get_service_display }}</strong>
+                </div>
+
+                <div class="booking-info-item">
+                    <span>Booking Date</span>
+                    <strong>{{ booking.booking_date|date:"d M Y" }}</strong>
+                </div>
+
+                <div class="booking-info-item">
+                    <span>Booking Time</span>
+                    <strong>{{ booking.booking_time|time:"h:i A" }}</strong>
+                </div>
+
+                <div class="booking-info-item">
+                    <span>Booking Amount</span>
+                    <strong>₹{{ booking.price }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COMPLAINT HISTORY -->
+        <div class="complaint-history-main-card">
+
+            <div class="history-heading">
+
+                <div>
+                    <h2>Your Complaints</h2>
+                    <p>Complaint history for this booking.</p>
+                </div>
+
+                <span class="complaint-count">
+                    {{ complaints|length }} Complaint{{ complaints|length|pluralize }}
+                </span>
+
+            </div>
+
+            {% if complaints %}
+
+                <div class="complaints-list">
+
+                    {% for complaint in complaints %}
+
+                        <div class="complaint-detail-card">
+
+                            <!-- COMPLAINT TITLE + STATUS -->
+                            <div class="complaint-detail-header">
+
+                                <div>
+                                    <span class="complaint-number">
+                                        Complaint #{{ forloop.counter }}
+                                    </span>
+
+                                    <h3>{{ complaint.subject }}</h3>
+                                </div>
+
+                                {% if complaint.status|lower == "resolved" %}
+
+                                    <div class="complaint-status resolved-status">
+                                        <span class="resolved-icon">✓</span>
+                                        <span class="resolved-text">
+                                            {{ complaint.get_status_display }}
+                                        </span>
+                                    </div>
+
+                                {% else %}
+
+                                    <span class="complaint-track-status complaint-{{ complaint.status }}">
+                                        {{ complaint.get_status_display }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <!-- SIDE BY SIDE -->
+                            <div class="complaint-detail-grid">
+
+                                <!-- USER COMPLAINT -->
+                                <div class="complaint-detail-box user-complaint-box">
+
+                                    <div class="detail-box-heading">
+                                        <span class="detail-icon">📝</span>
+                                        <h4>Your Complaint</h4>
+                                    </div>
+
+                                    <p>{{ complaint.description }}</p>
+
+                                </div>
+
+                                <!-- ADMIN RESPONSE -->
+                                <div class="complaint-detail-box admin-response-box">
+
+                                    <div class="detail-box-heading">
+                                        <span class="detail-icon">💬</span>
+                                        <h4>Admin Response</h4>
+                                    </div>
+
+                                    {% if complaint.admin_response %}
+
+                                        <p>{{ complaint.admin_response }}</p>
+
+                                    {% else %}
+
+                                        <p class="waiting-response">
+                                            Your complaint is awaiting a response
+                                            from our support team.
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                            <!-- DATE -->
+                            <div class="complaint-detail-footer">
+
+                                <span>
+                                    <span class="date-icon">🕒</span>
+                                    {{ complaint.created_at|date:"d M Y, h:i A" }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+                <div class="no-complaints">
+
+                    <div class="empty-icon">📭</div>
+
+                    <h3>No Complaints Yet</h3>
+
+                    <p>
+                        You haven't submitted any complaints
+                        for this booking.
+                    </p>
+
+                    <a href="{% url 'my_bookings' %}" class="back-to-bookings-btn">
+                        Go to My Bookings
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- SUPPORT FOOTER -->
+        <div class="complaint-support-card">
+
+            <div>
+                <h3>Still need help?</h3>
+
+                <p>
+                    Contact our support team for assistance with your booking.
+                </p>
+            </div>
+
+            <a href="{% url 'contact' %}">
+                Contact Support →
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+/* ================================
+   ALLSERVICE PREMIUM COMPLAINT PAGE
+================================ */
+
+.complaint-page {
+    min-height: 80vh;
+    padding: 42px 0 70px;
+    background:
+        radial-gradient(circle at top left, rgba(79,70,229,.06), transparent 35%),
+        #f5f7fb;
+}
+
+.complaint-page-container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+/* HEADER */
+
+.complaint-page-header {
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    padding: 10px 15px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.back-btn:hover {
+    color: #4f46e5;
+    transform: translateX(-3px);
+    border-color: #c7d2fe;
+}
+
+.complaint-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 13px;
+    color: #4f46e5;
+    background: #eef2ff;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+}
+
+.complaint-page-header h1 {
+    margin: 0 0 10px;
+    color: #101828;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.complaint-page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* BOOKING CARD */
+
+.booking-info-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    margin-bottom: 25px;
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(15,23,42,.045);
+}
+
+.booking-info-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg,#4f46e5,#818cf8,#06b6d4);
+}
+
+.booking-info-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.booking-info-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.booking-info-header h2 {
+    margin: 8px 0 0;
+    color: #4f46e5;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.booking-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 20px;
+    padding-top: 25px;
+}
+
+.booking-info-item {
+    position: relative;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    background: #f8fafc;
+    border: 1px solid #edf1f6;
+    border-radius: 15px;
+    transition: .25s ease;
+}
+
+.booking-info-item:hover {
+    background: #fff;
+    border-color: #c7d2fe;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(79,70,229,.06);
+}
+
+.booking-info-item span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.booking-info-item strong {
+    color: #172033;
+    font-size: 14px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* BOOKING STATUS */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-pending {
+    color: #b45309;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+}
+
+.status-confirmed {
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.status-completed {
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+
+.status-cancelled {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+/* MAIN HISTORY */
+
+.complaint-history-main-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(15,23,42,.045);
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 24px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.history-heading h2 {
+    margin: 0 0 8px;
+    color: #101828;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -.4px;
+}
+
+.history-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.complaint-count {
+    padding: 10px 15px;
+    color: #4f46e5;
+    background: #eef2ff;
+    border: 1px solid #e0e7ff;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* COMPLAINT CARD */
+
+.complaints-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.complaint-detail-card {
+    padding: 25px;
+    background: #fafbff;
+    border: 1px solid #e8edf4;
+    border-radius: 20px;
+    transition: .25s ease;
+}
+
+.complaint-detail-card:hover {
+    border-color: #d5ddf7;
+    box-shadow: 0 10px 30px rgba(15,23,42,.035);
+}
+
+.complaint-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.complaint-number {
+    display: inline-flex;
+    padding: 7px 11px;
+    margin-bottom: 12px;
+    color: #4f46e5;
+    background: #eef2ff;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.complaint-detail-header h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 20px;
+    font-weight: 850;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* COMPLAINT STATUS */
+
+.complaint-track-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.complaint-resolved {
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+
+.complaint-resolved::before {
+    content: "✓";
+    font-size: 14px;
+}
+
+.complaint-pending {
+    color: #b45309;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+}
+
+.complaint-under_review {
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+/* RESOLVED STATUS BADGE */
+
+.resolved-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: #047857;
+    background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+    border: 1px solid #86efac;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 850;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, .08);
+}
+
+.resolved-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: #fff;
+    background: #10b981;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.resolved-text {
+    color: #047857;
+}
+
+/* DETAILS GRID */
+
+.complaint-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.complaint-detail-box {
+    min-width: 0;
+    padding: 23px;
+    border-radius: 18px;
+    overflow-wrap: anywhere;
+}
+
+.user-complaint-box {
+    background: linear-gradient(145deg,#f0f6ff,#f8fbff);
+    border: 1px solid #dce9ff;
+}
+
+.admin-response-box {
+    background: linear-gradient(145deg,#ecfdf5,#f8fffb);
+    border: 1px solid #d1fae5;
+}
+
+.detail-box-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 13px;
+    font-size: 19px;
+    box-shadow: 0 4px 12px rgba(15,23,42,.04);
+}
+
+.detail-box-heading h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.user-complaint-box h4 {
+    color: #2563eb;
+}
+
+.admin-response-box h4 {
+    color: #059669;
+}
+
+.complaint-detail-box p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+.user-complaint-box p {
+    color: #334155;
+}
+
+.admin-response-box p {
+    color: #166534;
+}
+
+.waiting-response {
+    color: #64748b !important;
+    font-style: italic;
+}
+
+/* DATE */
+
+.complaint-detail-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 18px;
+    margin-top: 22px;
+    border-top: 1px solid #e5eaf2;
+}
+
+.complaint-detail-footer span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* EMPTY STATE */
+
+.no-complaints {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    background: #f1f5f9;
+    border-radius: 24px;
+    font-size: 38px;
+}
+
+.no-complaints h3 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.no-complaints p {
+    margin: 0 0 25px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.back-to-bookings-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    color: #fff;
+    background: linear-gradient(135deg,#4f46e5,#6366f1);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 850;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(79,70,229,.18);
+    transition: .25s ease;
+}
+
+.back-to-bookings-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(79,70,229,.25);
+}
+
+/* SUPPORT BANNER */
+
+.complaint-support-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 30px;
+    margin-top: 25px;
+    color: #fff;
+    background: linear-gradient(135deg,#2563eb,#1d4ed8 55%,#1e40af);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(37,99,235,.20);
+}
+
+.complaint-support-card::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -80px;
+    top: -100px;
+    background: rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.complaint-support-card h3 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.complaint-support-card p {
+    margin: 0;
+    max-width: 500px;
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.complaint-support-card a {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 21px;
+    color: #1e293b;
+    background: #fff;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.complaint-support-card a:hover {
+    transform: translateY(-3px);
+    color: #4f46e5;
+    box-shadow: 0 10px 25px rgba(255,255,255,.15);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .booking-info-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .complaint-page {
+        padding: 25px 0 45px;
+    }
+
+    .complaint-page-container {
+        width: calc(100% - 24px);
+    }
+
+    .complaint-page-header h1 {
+        font-size: 29px;
+    }
+
+    .complaint-page-header p {
+        font-size: 14px;
+    }
+
+    .booking-info-card,
+    .complaint-history-main-card {
+        padding: 19px;
+        border-radius: 17px;
+    }
+
+    .booking-info-header h2 {
+        font-size: 26px;
+    }
+
+    .booking-info-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .booking-info-item {
+        padding: 14px;
+    }
+
+    .history-heading {
+        align-items: flex-start;
+    }
+
+    .complaint-detail-card {
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .complaint-detail-header {
+        flex-direction: column;
+    }
+
+    .complaint-detail-header h3 {
+        font-size: 17px;
+    }
+
+    .complaint-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .complaint-detail-box {
+        padding: 17px;
+    }
+
+    .complaint-detail-box p {
+        font-size: 13px;
+    }
+
+    .complaint-support-card {
+        padding: 23px;
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 17px;
+    }
+
+    .complaint-support-card a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 420px) {
+    .booking-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .booking-info-item strong {
+        font-size: 13px;
+    }
+
+    .complaint-count {
+        font-size: 11px;
+    }
+}
+</style>
+{% endblock %}

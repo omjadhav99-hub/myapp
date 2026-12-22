@@ -1,0 +1,1063 @@
+
+{% extends "services/base.html" %}
+
+{% block title %}My Bookings | AllService{% endblock %}
+
+{% block content %}
+<section class="my-bookings-section">
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="booking-header">
+            <div>
+                <span class="booking-label">BOOKING MANAGEMENT</span>
+                <h1>My Bookings</h1>
+                <p>Track your service bookings and payment status.</p>
+            </div>
+
+            <a href="{% url 'book_service' %}" class="new-booking-btn">
+                + Book Service
+            </a>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-icon blue">📋</div>
+                <div>
+                    <span>Total Bookings</span>
+                    <h3>{{ total_bookings|default:0 }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange">⏳</div>
+                <div>
+                    <span>Pending</span>
+                    <h3>{{ pending_bookings|default:0 }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon green">✓</div>
+                <div>
+                    <span>Completed</span>
+                    <h3>{{ completed_bookings|default:0 }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="booking-alert {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- BOOKINGS -->
+        <div class="bookings-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>My Service Bookings</h2>
+                    <p>Your booking details at a glance.</p>
+                </div>
+
+                <span class="booking-total">
+                    {{ total_bookings|default:0 }} Total
+                </span>
+            </div>
+
+            <div class="booking-table-wrap">
+                <table class="booking-table">
+
+                    <thead>
+                        <tr>
+                            <th>Booking</th>
+                            <th>Date & Time</th>
+                            <th>Service Provider</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+                        <tr>
+
+                            <!-- BOOKING / SERVICE -->
+                            <td>
+                                <div class="booking-info">
+                                    <strong>#{{ booking.id }}</strong>
+                                    <span>{{ booking.get_service_display }}</span>
+                                    <small>{{ booking.get_work_scope_display|default:"Standard Work" }}</small>
+                                </div>
+                            </td>
+
+                            <!-- DATE / TIME -->
+                            <td>
+                                <div class="date-info">
+                                    <strong>
+                                        {{ booking.booking_date|date:"d M Y" }}
+                                    </strong>
+                                    <span>
+                                        {{ booking.booking_time|time:"h:i A" }}
+                                    </span>
+                                </div>
+                            </td>
+
+                            <!-- SERVICE PROVIDER -->
+                            <td>
+                                {% if booking.assigned_provider %}
+                                    <div class="provider-info">
+                                        <strong>
+                                            {{ booking.assigned_provider.user.get_full_name|default:booking.assigned_provider.user.username }}
+                                        </strong>
+
+                                        <a href="tel:{{ booking.assigned_provider.phone }}">
+                                            📞 {{ booking.assigned_provider.phone }}
+                                        </a>
+                                    </div>
+                                {% else %}
+                                    <span class="not-assigned">
+                                        Provider not assigned yet
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <!-- AMOUNT -->
+                            <td>
+                                <strong class="amount">
+                                    ₹{{ booking.price }}
+                                </strong>
+                            </td>
+
+                            <!-- PAYMENT -->
+                            <td>
+                                <div class="payment-info">
+                                    <span class="payment-method">
+                                        {{ booking.payment_method|default:"UPI" }}
+                                    </span>
+
+                                    <span class="status-badge
+                                        {% if booking.payment_status == 'paid' %}
+                                            paid
+                                        {% elif booking.payment_status == 'failed' %}
+                                            failed
+                                        {% elif booking.payment_status == 'refunded' %}
+                                            refunded
+                                        {% else %}
+                                            payment-pending
+                                        {% endif %}">
+
+                                        {{ booking.get_payment_status_display|default:booking.payment_status|title }}
+                                    </span>
+                                </div>
+                            </td>
+
+                            <!-- SERVICE STATUS -->
+                            <td>
+                                <span class="status-badge status-{{ booking.status|lower }}">
+                                    {{ booking.get_status_display|default:booking.status }}
+                                </span>
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td>
+                                <div class="booking-actions">
+
+                                    {% if booking.status|lower == "completed" %}
+
+                                        {% if booking.review %}
+                                            <span class="action-btn view-btn">
+                                                ⭐ {{ booking.review.rating }}/5 Rated
+                                            </span>
+                                    {% else %}
+                                            <a href="{% url 'submit_review' booking.id %}"
+                                            class="action-btn view-btn">
+                                                ⭐ Rate Service
+                                            </a>
+                                     {% endif %}
+
+                            {% endif %}
+                                    
+
+                                    {% if booking.status|lower != "cancelled" %}
+
+                                        {% if booking.assigned_provider %}
+
+                                            <button type="button"
+                                                    class="action-btn complaint-btn"
+                                                    onclick="toggleComplaintForm('{{ booking.id }}')">
+                                                + New Complaint
+                                            </button>
+
+                                            <a href="{% url 'complaint_history' booking.id %}"
+                                               class="action-btn view-btn">
+                                                👁 View Complaint
+                                            </a>
+
+                                        {% else %}
+                                            <span class="not-assigned">
+                                                Complaint unavailable
+                                            </span>
+                                        {% endif %}
+
+                                    {% endif %}
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <!-- COMPLAINT FORM ROW -->
+                        {% if booking.status|lower != "cancelled" and booking.assigned_provider %}
+                        <tr class="complaint-form-row"
+                            id="complaint-form-{{ booking.id }}"
+                            style="display:none;">
+
+                            <td colspan="7">
+
+                                <form method="POST"
+                                      action="{% url 'submit_complaint' booking.id %}"
+                                      class="complaint-form">
+
+                                    {% csrf_token %}
+
+                                    <div class="complaint-form-header">
+                                        <h3>Submit Complaint</h3>
+
+                                        <button type="button"
+                                                onclick="toggleComplaintForm('{{ booking.id }}')"
+                                                class="close-form">
+                                            ✕
+                                        </button>
+                                    </div>
+
+                                    <input type="text"
+                                           name="subject"
+                                           placeholder="Complaint subject"
+                                           maxlength="200"
+                                           required>
+
+                                    <textarea name="description"
+                                              placeholder="Describe your complaint..."
+                                              required></textarea>
+
+                                    <button type="submit"
+                                            class="submit-complaint-btn">
+                                        Submit Complaint
+                                    </button>
+
+                                </form>
+
+                            </td>
+                        </tr>
+                        {% endif %}
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-bookings">
+                                    <div>📭</div>
+                                    <h3>No Bookings Found</h3>
+                                    <p>You haven't booked any services yet.</p>
+
+                                    <a href="{% url 'services_list' %}">
+                                        Explore Services
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SUPPORT -->
+        <div class="support-box">
+            <div class="support-content">
+                <div class="support-icon">💙</div>
+
+                <div class="support-text">
+                    <h3>We're here to help!</h3>
+                    <p>Need help with your booking? Our team is ready to assist you.</p>
+                </div>
+            </div>
+
+            <a href="{% url 'contact' %}" class="support-btn">
+                Contact Support →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function toggleComplaintForm(bookingId) {
+    const formRow = document.getElementById(
+        "complaint-form-" + bookingId
+    );
+
+    if (!formRow) return;
+
+    if (formRow.style.display === "none") {
+        formRow.style.display = "table-row";
+    } else {
+        formRow.style.display = "none";
+    }
+}
+</script>
+
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+
+/* =========================
+   PREMIUM MY BOOKINGS
+========================= */
+
+.my-bookings-section {
+    min-height: 80vh;
+    padding: 42px 0 70px;
+    background:
+        radial-gradient(circle at top left,rgba(79,70,229,.05),transparent 35%),
+        #f5f7fb;
+    color: #111827;
+}
+
+.my-bookings-section .container {
+    width: min(1180px,92%);
+    margin: auto;
+}
+
+/* HEADER */
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.booking-label {
+    display: inline-flex;
+    padding: 8px 12px;
+    color: #4f46e5;
+    background: #eef2ff;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.booking-header h1 {
+    margin: 10px 0;
+    font-size: clamp(28px,4vw,38px);
+    font-weight: 900;
+    color: #111827;
+    letter-spacing: -1px;
+}
+
+.booking-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.new-booking-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 21px;
+    color: white;
+    background: linear-gradient(135deg,#4f46e5,#6366f1);
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 850;
+    box-shadow: 0 8px 20px rgba(79,70,229,.2);
+    transition: .25s ease;
+}
+
+.new-booking-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(79,70,229,.28);
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 19px;
+    box-shadow: 0 8px 25px rgba(15,23,42,.04);
+    transition: .25s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15,23,42,.07);
+}
+
+.summary-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-size: 23px;
+}
+
+.summary-icon.blue {
+    background: #eef2ff;
+}
+
+.summary-icon.orange {
+    background: #fff7ed;
+}
+
+.summary-icon.green {
+    background: #ecfdf5;
+}
+
+.summary-card span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.summary-card h3 {
+    margin: 7px 0 0;
+    color: #111827;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+/* ALERTS */
+
+.booking-alert {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.booking-alert.success {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.booking-alert.error {
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+/* MAIN BOOKINGS CARD */
+
+.bookings-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 21px;
+    box-shadow: 0 12px 35px rgba(15,23,42,.045);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 25px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.card-heading h2 {
+    margin: 0 0 8px;
+    color: #111827;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.card-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.booking-total {
+    display: inline-flex;
+    padding: 10px 14px;
+    color: #4f46e5;
+    background: #eef2ff;
+    border: 1px solid #e0e7ff;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 850;
+}
+
+/* TABLE */
+
+.booking-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.booking-table thead {
+    background: #f8fafc;
+}
+
+.booking-table th {
+    padding: 16px 17px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    white-space: nowrap;
+}
+
+.booking-table td {
+    padding: 19px 17px;
+    color: #334155;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.booking-table tbody > tr:not(.complaint-form-row):hover {
+    background: #fafbff;
+}
+
+.booking-table tbody > tr:last-child td {
+    border-bottom: none;
+}
+
+/* BOOKING */
+
+.booking-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.booking-info strong {
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.booking-info span {
+    color: #111827;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.date-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.date-info strong {
+    color: #111827;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.date-info span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.amount {
+    color: #059669;
+    font-size: 15px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* PROVIDER */
+
+.provider-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 130px;
+}
+
+.provider-info strong {
+    color: #111827;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.provider-info a {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.provider-info a:hover {
+    text-decoration: underline;
+}
+
+.not-assigned {
+    display: inline-block;
+    color: #b45309;
+    background: #fff7ed;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+/* PAYMENT */
+
+.payment-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.payment-method {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.status-pending,
+.payment-pending {
+    color: #b45309;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+}
+
+.status-confirmed {
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.status-completed,
+.paid {
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+
+.status-cancelled,
+.failed {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.refunded {
+    color: #7c3aed;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+}
+
+/* ACTIONS */
+
+.booking-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.view-btn {
+    color: #4f46e5;
+    background: #eef2ff;
+    border: 1px solid #e0e7ff;
+}
+
+.view-btn:hover {
+    color: white;
+    background: #4f46e5;
+    border-color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.complaint-btn {
+    color: #b45309;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+}
+
+.complaint-btn:hover {
+    color: white;
+    background: #f59e0b;
+    border-color: #f59e0b;
+    transform: translateY(-2px);
+}
+
+/* COMPLAINT FORM ROW */
+
+.complaint-form-row td {
+    padding: 25px;
+    background: #f8faff;
+}
+
+.complaint-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 19px;
+    box-shadow: 0 10px 25px rgba(15,23,42,.045);
+}
+
+.complaint-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.complaint-form-header h3 {
+    margin: 0;
+    color: #111827;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.close-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: #64748b;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.close-form:hover {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.complaint-form input,
+.complaint-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    color: #111827;
+    background: #fafbfc;
+    border: 1px solid #dfe5ee;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+    outline: none;
+}
+
+.complaint-form input:focus,
+.complaint-form textarea:focus {
+    background: white;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99,102,241,.09);
+}
+
+.complaint-form textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.submit-complaint-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 21px;
+    color: white;
+    background: linear-gradient(135deg,#4f46e5,#6366f1);
+    border: none;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.submit-complaint-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(79,70,229,.2);
+}
+
+/* EMPTY BOOKINGS */
+
+.empty-bookings {
+    padding: 60px 25px;
+    text-align: center;
+}
+
+.empty-bookings > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    background: #f1f5f9;
+    border-radius: 24px;
+    font-size: 38px;
+}
+
+.empty-bookings h3 {
+    margin: 0 0 10px;
+    color: #111827;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.empty-bookings p {
+    margin: 0 0 22px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.empty-bookings a {
+    display: inline-flex;
+    padding: 13px 19px;
+    color: white;
+    background: #4f46e5;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 850;
+}
+
+/* SUPPORT BOX */
+
+.support-box {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 25px !important;
+    padding: 30px 35px !important;
+    margin-top: 25px !important;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+    color: #ffffff !important;
+    border-radius: 20px !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.20) !important;
+}
+
+.support-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.support-icon {
+    font-size: 42px;
+    flex-shrink: 0;
+}
+
+.support-text h3 {
+    color: #ffffff !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    margin: 0 0 8px !important;
+}
+
+.support-text p {
+    color: #eaf2ff !important;
+    font-size: 15px !important;
+    margin: 0 !important;
+    line-height: 1.6 !important;
+}
+
+.support-box .support-btn {
+    background: #ffffff !important;
+    color: #2563eb !important;
+    padding: 14px 22px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    font-weight: 800 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    transition: all 0.3s ease !important;
+}
+
+.support-box .support-btn:hover {
+    background: #eff6ff !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .booking-table {
+        min-width: 850px;
+    }
+}
+
+@media(max-width:700px) {
+
+    .my-bookings-section {
+        padding: 25px 0 45px;
+    }
+
+    .my-bookings-section .container {
+        width: 94%;
+    }
+
+    .booking-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .booking-header h1 {
+        font-size: 29px;
+    }
+
+    .new-booking-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .summary-card {
+        padding: 18px;
+    }
+
+    .card-heading {
+        padding: 20px;
+    }
+
+    .booking-table {
+        min-width: 850px;
+    }
+
+    .complaint-form-row td {
+        padding: 15px;
+    }
+
+    .complaint-form {
+        padding: 18px;
+    }
+
+    .submit-complaint-btn {
+        width: 100%;
+    }
+
+    /* SUPPORT MOBILE */
+
+    .support-box {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 24px !important;
+        gap: 20px !important;
+    }
+
+    .support-content {
+        align-items: flex-start;
+    }
+
+    .support-icon {
+        font-size: 35px;
+    }
+
+    .support-text h3 {
+        font-size: 21px !important;
+    }
+
+    .support-text p {
+        font-size: 14px !important;
+    }
+
+    .support-box .support-btn {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+</style>
+{% endblock %}

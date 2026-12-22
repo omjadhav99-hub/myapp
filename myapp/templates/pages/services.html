@@ -1,0 +1,863 @@
+
+{% extends "services/base.html" %}
+
+{% block title %}Our Services | AllService{% endblock %}
+
+{% block content %}
+
+<!-- ================= SERVICES HERO ================= -->
+<section class="services-hero">
+    <div class="container">
+        <span class="hero-badge">OUR SERVICES</span>
+
+        <h1>Find the Right Service for Your Home</h1>
+
+        <p>
+            From everyday repairs to complete home maintenance,
+            find trusted professionals for all your needs.
+        </p>
+
+        <form method="GET" action="{% url 'services_list' %}" class="service-search">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search plumber, electrician, cleaning..."
+                value="{{ request.GET.q|default:'' }}"
+                aria-label="Search services"
+            >
+
+            <button type="submit" class="btn btn-primary">
+                Search Services
+            </button>
+        </form>
+    </div>
+</section>
+
+
+<!-- ================= MAIN SERVICES SECTION ================= -->
+<section class="services-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">WHAT WE OFFER</span>
+            <h2>Explore Our Services</h2>
+            <p>Choose a service and book a professional for your needs.</p>
+        </div>
+
+        <div class="service-grid">
+
+            <!-- PLUMBING -->
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Plumbing</h3>
+                <p>Tap repairs, pipe leakage, bathroom fittings and water supply issues.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹500</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Plumbing" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- ELECTRICAL -->
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Electrical</h3>
+                <p>Electrical repairs, switchboards, lighting and fan installation.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹450</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Electrical" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- HOME CLEANING -->
+            <div class="service-card">
+                <div class="service-icon">🧹</div>
+                <h3>Home Cleaning</h3>
+                <p>Professional home cleaning, bathroom cleaning and deep cleaning.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹400</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Home%20Cleaning" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- AC REPAIR -->
+            <div class="service-card">
+                <div class="service-icon">❄️</div>
+                <h3>AC Repair</h3>
+                <p>AC servicing, cooling problems, installation and maintenance.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹600</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=AC%20Repair" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- PAINTING -->
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Painting</h3>
+                <p>Interior painting, exterior painting and wall touch-ups.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹2,500</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Painting" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- CARPENTRY -->
+            <div class="service-card">
+                <div class="service-icon">🪚</div>
+                <h3>Carpentry</h3>
+                <p>Furniture repairs, door fittings, shelves and other woodwork.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹500</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Carpentry" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- APPLIANCE REPAIR -->
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+                <h3>Appliance Repair</h3>
+                <p>Repair and maintenance for common household appliances.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹550</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Appliance%20Repair" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- PEST CONTROL -->
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Pest Control</h3>
+                <p>Solutions for common household pests and preventive treatments.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹800</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Pest%20Control" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- GARDENING -->
+            <div class="service-card">
+                <div class="service-icon">🌱</div>
+                <h3>Gardening</h3>
+                <p>Lawn care, plant pruning, garden maintenance and outdoor cleaning.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹600</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Gardening" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- CCTV & SECURITY -->
+            <div class="service-card">
+                <div class="service-icon">📷</div>
+                <h3>CCTV &amp; Security</h3>
+                <p>CCTV camera installation, setup, wiring and security system repair.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹900</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=CCTV%20%26%20Security" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- WATER PURIFIER SERVICE -->
+            <div class="service-card">
+                <div class="service-icon">💧</div>
+                <h3>Water Purifier Service</h3>
+                <p>RO filter replacement, servicing, leakage fixing and TDS checkups.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹500</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Water%20Purifier%20Service" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- HOME DRAINAGE -->
+            <div class="service-card">
+                <div class="service-icon">🚰</div>
+                <h3>Home Drainage</h3>
+                <p>Drain unclogging, pipeline cleaning, blockage removal and maintenance.</p>
+
+                <div class="service-price">
+                    <span>Starting From</span>
+                    <strong>₹600</strong>
+                </div>
+
+                <a href="{% url 'book_service' %}?service=Home%20Drainage" class="service-link">
+                    Book Now →
+                </a>
+            </div>
+
+        </div>
+            <p id="no-services-found" style="display:none; text-align:center; padding:20px; color:#64748b; font-weight:600;">
+                No matching service found. Please try another search.
+            </p>
+
+        <p class="pricing-disclaimer">
+            *Prices shown are standard base prices. Final price adjusts
+            based on your written work details (less work lowers the price;
+            more or heavy work increases it).
+        </p>
+
+    </div>
+</section>
+
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="why-choose-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">WHY ALLSERVICE?</span>
+            <h2>Home Services Made Simple</h2>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🔧</div>
+                <h3>Skilled Professionals</h3>
+                <p>Find professionals for a variety of home service requirements.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Easy Booking</h3>
+                <p>Submit your service request with your preferred date and time.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Booking Management</h3>
+                <p>Keep track of your service requests from your account.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= FINAL CTA ================= -->
+<section class="services-cta">
+    <div class="container">
+        <h2>Need Help Around Your Home?</h2>
+
+        <p>
+            Choose a service and submit your booking request today.
+        </p>
+
+        <a href="{% url 'book_service' %}" class="btn btn-primary">
+            Book a Service
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+
+/* ================= SERVICES HERO ================= */
+
+.services-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 20px 82px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(130deg, #101b35 0%, #203c7c 55%, #3157d5 100%);
+}
+
+.services-hero::before,
+.services-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.services-hero::before {
+    width: 330px;
+    height: 330px;
+    top: -185px;
+    right: -65px;
+}
+
+.services-hero::after {
+    width: 250px;
+    height: 250px;
+    bottom: -175px;
+    left: -60px;
+}
+
+.services-hero .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.services-hero .hero-badge {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 18px;
+    color: #ffe09a;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.6px;
+}
+
+.services-hero h1 {
+    max-width: 780px;
+    margin: 0 auto 17px;
+    color: #fff;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -1.4px;
+    line-height: 1.18;
+}
+
+.services-hero p {
+    max-width: 640px;
+    margin: 0 auto 27px;
+    color: #e0e8ff;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* ================= SEARCH BAR ================= */
+
+.service-search {
+    display: flex;
+    gap: 10px;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+.service-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    color: #172033;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.service-search input::placeholder {
+    color: #929bad;
+}
+
+.service-search input:focus {
+    box-shadow: none;
+}
+
+.service-search .btn {
+    flex-shrink: 0;
+    padding: 13px 19px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+
+/* ================= SERVICES SECTION ================= */
+
+.services-section {
+    padding: 70px 20px;
+    background: #f5f7fc;
+}
+
+.services-section > .container,
+.why-choose-section > .container,
+.services-cta > .container {
+    width: min(1160px, 100%);
+    margin: 0 auto;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 37px;
+    text-align: center;
+}
+
+.section-heading .section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #3157d5;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+    margin: 0 0 12px;
+    color: #14213d;
+    font-size: clamp(26px, 4vw, 35px);
+    font-weight: 900;
+    letter-spacing: -.8px;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ================= SERVICE CARDS ================= */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 25px 22px;
+    background: #fff;
+    border: 1px solid #e5eaf3;
+    border-radius: 19px;
+    box-shadow: 0 7px 24px rgba(16,27,53,.035);
+    transition: transform .22s ease, box-shadow .22s ease,
+                border-color .22s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: #cbd7ff;
+    box-shadow: 0 17px 35px rgba(16,27,53,.09);
+}
+
+.service-icon {
+    display: grid;
+    place-items: center;
+    width: 59px;
+    height: 59px;
+    margin-bottom: 20px;
+    background: #edf2ff;
+    border: 1px solid #e0e8ff;
+    border-radius: 17px;
+    font-size: 28px;
+    transition: transform .2s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+.service-card:nth-child(3n + 2) .service-icon {
+    background: #fff4dc;
+    border-color: #ffebbb;
+}
+
+.service-card:nth-child(3n) .service-icon {
+    background: #e5f8ee;
+    border-color: #c9efda;
+}
+
+.service-card h3 {
+    margin: 0 0 11px;
+    color: #172541;
+    font-size: 17px;
+    font-weight: 850;
+    line-height: 1.4;
+}
+
+.service-card p {
+    flex: 1;
+    margin: 0 0 18px;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+
+/* ================= NEW PRICE DESIGN ================= */
+
+.service-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    margin-bottom: 16px;
+    background: #f0f4ff;
+    border: 1px solid #e1e9ff;
+    border-radius: 11px;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.service-price span {
+    color: #64718a;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.service-price strong {
+    color: #3157d5;
+    font-size: 23px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.service-card:hover .service-price {
+    background: #e8efff;
+    border-color: #cbd7ff;
+}
+
+.pricing-disclaimer {
+    margin: 24px auto 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* ================= BOOK NOW BUTTON ================= */
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 14px;
+    color: #3157d5;
+    border-top: 1px solid #edf0f5;
+    width: 100%;
+    font-size: 13px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: gap .2s ease, color .2s ease;
+}
+
+.service-link:hover {
+    gap: 13px;
+    color: #203fae;
+}
+
+
+/* ================= WHY CHOOSE US ================= */
+
+.why-choose-section {
+    padding: 65px 20px 75px;
+    background: #fff;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 28px 24px;
+    background: #fafbff;
+    border: 1px solid #e7ebf4;
+    border-radius: 17px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(16,27,53,.07);
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+    width: 53px;
+    height: 53px;
+    margin-bottom: 19px;
+    background: #edf2ff;
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+.feature-card:nth-child(2) .feature-icon {
+    background: #fff4dc;
+}
+
+.feature-card:nth-child(3) .feature-icon {
+    background: #e5f8ee;
+}
+
+.feature-card h3 {
+    margin: 0 0 10px;
+    color: #172541;
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.feature-card p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+
+/* ================= FINAL CTA ================= */
+
+.services-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 62px 20px;
+    color: #fff;
+    background: linear-gradient(120deg, #101b35, #203b78);
+    text-align: center;
+}
+
+.services-cta h2 {
+    margin: 0 0 13px;
+    color: #fff;
+    font-size: clamp(26px, 4vw, 35px);
+    font-weight: 900;
+    letter-spacing: -.7px;
+}
+
+.services-cta p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    color: #dce5ff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.services-cta .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 49px;
+    padding: 13px 24px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1000px) {
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .feature-grid {
+        gap: 15px;
+    }
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+    .services-hero {
+        padding: 52px 16px 57px;
+    }
+
+    .services-hero h1 {
+        font-size: 32px;
+        letter-spacing: -.7px;
+    }
+
+    .services-hero p {
+        font-size: 13px;
+    }
+
+    .service-search {
+        flex-direction: column;
+        padding: 10px;
+        border-radius: 13px;
+    }
+
+    .service-search input {
+        min-height: 45px;
+        padding: 10px;
+    }
+
+    .service-search .btn {
+        width: 100%;
+        min-height: 45px;
+    }
+
+    .services-section,
+    .why-choose-section {
+        padding: 45px 16px;
+    }
+
+    .section-heading {
+        margin-bottom: 27px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .service-card {
+        padding: 21px;
+        border-radius: 16px;
+    }
+
+    .service-icon {
+        width: 51px;
+        height: 51px;
+        margin-bottom: 15px;
+        font-size: 25px;
+    }
+
+    .service-card p {
+        margin-bottom: 17px;
+    }
+
+    .service-price {
+        padding: 12px;
+    }
+
+    .service-price strong {
+        font-size: 22px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .feature-card {
+        padding: 22px;
+    }
+
+    .services-cta {
+        padding: 46px 18px;
+    }
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchForm = document.querySelector(".service-search");
+    const searchInput = searchForm.querySelector('input[name="q"]');
+    const serviceCards = document.querySelectorAll(".service-card");
+    const noResults = document.getElementById("no-services-found");
+
+    function filterServices() {
+        const query = searchInput.value.trim().toLowerCase();
+        let found = 0;
+
+        serviceCards.forEach(function(card) {
+            const text = card.innerText.toLowerCase();
+
+            if (text.includes(query)) {
+                card.style.display = "";
+                found++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        if (noResults) {
+            noResults.style.display = found === 0 ? "block" : "none";
+        }
+    }
+
+    searchForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        filterServices();
+    });
+
+    if (searchInput.value.trim() !== "") {
+        filterServices();
+    }
+
+});
+</script>
+
+{% endblock %}

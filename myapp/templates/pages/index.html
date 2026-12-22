@@ -1,0 +1,386 @@
+```html
+{% extends 'services/base.html' %}
+{% load static %}
+
+{% block title %}Home | AllService{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-badge">
+                Your Home, Our Responsibility
+            </span>
+
+            <h1>
+                Professional Home Services
+                <span>At Your Doorstep</span>
+            </h1>
+
+            <p>
+                From plumbing and electrical repairs to home cleaning
+                and maintenance, find trusted professionals for all
+                your everyday needs.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'services_list' %}"
+                   class="btn btn-primary">
+                    Explore Services →
+                </a>
+
+                <a href="{% url 'register' %}"
+                   class="btn btn-outline">
+                    Get Started
+                </a>
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h3>8+</h3>
+                    <p>Home Services</p>
+                </div>
+
+                <div>
+                    <h3>Easy</h3>
+                    <p>Online Booking</p>
+                </div>
+
+                <div>
+                    <h3>24/7</h3>
+                    <p>Book Anytime</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO CARD -->
+        <div class="hero-card">
+
+            <div class="hero-card-icon">🏠</div>
+
+            <h2>Everything Your Home Needs</h2>
+
+            <p>
+                One platform for your everyday home service needs.
+            </p>
+
+            <div class="quick-service">
+                <span>🔧</span>
+                <div>
+                    <h4>Plumbing</h4>
+                    <p>Repairs and maintenance</p>
+                </div>
+            </div>
+
+            <div class="quick-service">
+                <span>⚡</span>
+                <div>
+                    <h4>Electrical</h4>
+                    <p>Electrical repairs and installation</p>
+                </div>
+            </div>
+
+            <div class="quick-service">
+                <span>🧹</span>
+                <div>
+                    <h4>Home Cleaning</h4>
+                    <p>Clean and comfortable homes</p>
+                </div>
+            </div>
+
+            <a href="{% url 'services_list' %}" class="card-link">
+                View All Services →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="section services-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                OUR SERVICES
+            </span>
+
+            <h2>What Do You Need Help With?</h2>
+
+            <p>
+                Choose a service and book a professional
+                for your home.
+            </p>
+
+        </div>
+
+
+        <div class="service-grid">
+
+            <!-- SERVICE 1 -->
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+
+                <h3>Plumbing</h3>
+
+                <p>
+                    Tap repairs, leaking pipes, water connections
+                    and plumbing maintenance.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=Plumbing">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- SERVICE 2 -->
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+
+                <h3>Electrical</h3>
+
+                <p>
+                    Electrical repairs, switchboard installation
+                    and household electrical work.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=Electrical">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- SERVICE 3 -->
+            <div class="service-card">
+                <div class="service-icon">🧹</div>
+
+                <h3>Home Cleaning</h3>
+
+                <p>
+                    Home cleaning, kitchen cleaning and
+                    general household maintenance.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=Cleaning">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- SERVICE 4 -->
+            <div class="service-card">
+                <div class="service-icon">🪚</div>
+
+                <h3>Carpentry</h3>
+
+                <p>
+                    Furniture repairs, door adjustments
+                    and woodwork services.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=Carpentry">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- SERVICE 5 -->
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+
+                <h3>Painting</h3>
+
+                <p>
+                    Wall painting, room decoration
+                    and home painting services.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=Painting">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- SERVICE 6 -->
+            <div class="service-card">
+                <div class="service-icon">❄️</div>
+
+                <h3>AC Repair</h3>
+
+                <p>
+                    Air conditioner servicing, maintenance
+                    and repair services.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=AC%20Repair">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- SERVICE 7 -->
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+
+                <h3>Appliance Repair</h3>
+
+                <p>
+                    Assistance with common household
+                    appliance repairs.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=Appliance%20Repair">
+                    Book Now →
+                </a>
+            </div>
+
+
+            <!-- SERVICE 8 -->
+            <div class="service-card">
+                <div class="service-icon">🌱</div>
+
+                <h3>Gardening</h3>
+
+                <p>
+                    Garden maintenance, plant care
+                    and outdoor space cleaning.
+                </p>
+
+                <a href="{% url 'book_service' %}?service=Gardening">
+                    Book Now →
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="center-button">
+
+            <a href="{% url 'services_list' %}"
+               class="btn btn-primary">
+                Explore All Services →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section how-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                SIMPLE PROCESS
+            </span>
+
+            <h2>How AllService Works</h2>
+
+            <p>
+                Get the service you need in three simple steps.
+            </p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+
+                <div class="step-number">01</div>
+
+                <div class="step-icon">🔍</div>
+
+                <h3>Choose a Service</h3>
+
+                <p>
+                    Browse available services and choose
+                    the service you need.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">02</div>
+
+                <div class="step-icon">📅</div>
+
+                <h3>Book Online</h3>
+
+                <p>
+                    Enter your details and select your
+                    preferred date and time.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">03</div>
+
+                <div class="step-icon">🏡</div>
+
+                <h3>Track Your Booking</h3>
+
+                <p>
+                    Visit your dashboard to check
+                    your booking status.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <div class="container cta-content">
+
+        <div>
+
+            <h2>Ready to Make Life Easier?</h2>
+
+            <p>
+                Create your account and explore convenient
+                home services with AllService.
+            </p>
+
+        </div>
+
+        <a href="{% url 'register' %}"
+           class="btn btn-light">
+            Get Started Today →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+```

@@ -1,0 +1,696 @@
+
+{% extends "services/base.html" %}
+{% load static %}
+
+{% block title %}Home | AllService{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="home-hero">
+    <div class="container home-hero-content">
+        <span class="hero-badge">✦ YOUR HOME, OUR PRIORITY</span>
+
+        <h1>
+            Professional Home Services
+            <span>At Your Doorstep</span>
+        </h1>
+
+        <p>
+            Book trusted plumbers, electricians, cleaners and other
+            professionals for your home. Quality service, reliable experts
+            and convenience you can count on.
+        </p>
+
+        <div class="home-hero-buttons">
+            <a href="{% url 'services_list' %}" class="btn btn-primary">
+                Explore Services <span>→</span>
+            </a>
+
+            <a href="{% url 'contact' %}" class="btn btn-outline">
+                Contact Us
+            </a>
+        </div>
+
+        <div class="home-trust">
+            <span>✓ Trusted Professionals</span>
+            <span>✓ Convenient Booking</span>
+            <span>✓ Quality Service</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= POPULAR SERVICES ================= -->
+<section class="home-services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">WHAT WE OFFER</span>
+            <h2>Our Popular Services</h2>
+            <p>Find the right professional for your home maintenance needs.</p>
+        </div>
+
+        <div class="home-service-grid">
+
+            <article class="home-service-card">
+                <div class="home-service-icon">🔧</div>
+                <h3>Plumbing</h3>
+                <p>Reliable plumbing services for leaks, repairs and installations.</p>
+                <a href="{% url 'services_list' %}">Explore Services →</a>
+            </article>
+
+            <article class="home-service-card">
+                <div class="home-service-icon">⚡</div>
+                <h3>Electrical</h3>
+                <p>Professional electrical repairs and installation services.</p>
+                <a href="{% url 'services_list' %}">Explore Services →</a>
+            </article>
+
+            <article class="home-service-card">
+                <div class="home-service-icon">🧹</div>
+                <h3>Home Cleaning</h3>
+                <p>Keep your home fresh, clean and comfortable.</p>
+                <a href="{% url 'services_list' %}">Explore Services →</a>
+            </article>
+
+            <article class="home-service-card">
+                <div class="home-service-icon">❄️</div>
+                <h3>AC Repair</h3>
+                <p>AC servicing, maintenance and repair by professionals.</p>
+                <a href="{% url 'services_list' %}">Explore Services →</a>
+            </article>
+
+            <article class="home-service-card">
+                <div class="home-service-icon">🎨</div>
+                <h3>Painting</h3>
+                <p>Refresh your home with quality painting services.</p>
+                <a href="{% url 'services_list' %}">Explore Services →</a>
+            </article>
+
+            <article class="home-service-card">
+                <div class="home-service-icon">🛠️</div>
+                <h3>Appliance Repair</h3>
+                <p>Get help with household appliance repairs and maintenance.</p>
+                <a href="{% url 'services_list' %}">Explore Services →</a>
+            </article>
+
+        </div>
+
+        <div class="home-services-cta">
+            <div>
+                <span class="section-label">NEED A HAND?</span>
+                <h2>Need help around your home?</h2>
+                <p>Explore available services and find the right professional.</p>
+            </div>
+
+            <a href="{% url 'services_list' %}" class="btn btn-primary">
+                Browse All Services →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= SERVICES & PRICING ================= -->
+<section class="popular-pricing-section">
+    <div class="container">
+
+        <div class="pricing-heading">
+            <span class="pricing-label">POPULAR SERVICES</span>
+            <h2>Top Services &amp; Pricing</h2>
+            <p>Most booked services with transparent and affordable pricing.</p>
+        </div>
+
+        <div class="pricing-service-grid">
+
+            <!-- PLUMBER -->
+            <article class="pricing-service-card">
+                <div class="pricing-image plumber-image">
+                    <span class="pricing-tag">★ Most Booked</span>
+                    <div class="service-main-icon">🔧</div>
+                </div>
+
+                <div class="pricing-card-content">
+                    <h3>Plumber</h3>
+
+                    <div class="service-price">
+                        <strong>₹500</strong>
+                        <span>onwards</span>
+                    </div>
+
+                    <p class="pricing-description">
+                        Fix leaks, pipe issues, tap repairs and more
+                        with professional plumbers.
+                    </p>
+
+                    <div class="pricing-features">
+                        <span>✓ Tap &amp; Pipe Repair</span>
+                        <span>✓ Bathroom Fitting</span>
+                        <span>✓ Leakage Fixing</span>
+                    </div>
+
+                    <a href="{% url 'services_list' %}" class="pricing-button">
+                        View Details →
+                    </a>
+                </div>
+            </article>
+
+            <!-- CLEANER -->
+            <article class="pricing-service-card">
+                <div class="pricing-image cleaner-image">
+                    <span class="pricing-tag">★ Popular</span>
+                    <div class="service-main-icon">🧹</div>
+                </div>
+
+                <div class="pricing-card-content">
+                    <h3>Cleaner</h3>
+
+                    <div class="service-price">
+                        <strong>₹400</strong>
+                        <span>onwards</span>
+                    </div>
+
+                    <p class="pricing-description">
+                        Home cleaning, deep cleaning and general
+                        housekeeping services.
+                    </p>
+
+                    <div class="pricing-features">
+                        <span>✓ Home Cleaning</span>
+                        <span>✓ Deep Cleaning</span>
+                        <span>✓ Kitchen &amp; Bathroom Cleaning</span>
+                    </div>
+
+                    <a href="{% url 'services_list' %}" class="pricing-button">
+                        View Details →
+                    </a>
+                </div>
+            </article>
+
+            <!-- ELECTRICIAN -->
+            <article class="pricing-service-card">
+                <div class="pricing-image electrician-image">
+                    <span class="pricing-tag">✦ Trusted</span>
+                    <div class="service-main-icon">⚡</div>
+                </div>
+
+                <div class="pricing-card-content">
+                    <h3>Electrician</h3>
+
+                    <div class="service-price">
+                        <strong>₹450</strong>
+                        <span>onwards</span>
+                    </div>
+
+                    <p class="pricing-description">
+                        Wiring, switch repair, fan installation and
+                        other electrical services.
+                    </p>
+
+                    <div class="pricing-features">
+                        <span>✓ Wiring &amp; Installation</span>
+                        <span>✓ Switch &amp; Socket Repair</span>
+                        <span>✓ Fan &amp; Light Installation</span>
+                    </div>
+
+                    <a href="{% url 'services_list' %}" class="pricing-button">
+                        View Details →
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="pricing-note">
+            *Prices shown are indicative starting prices. Final charges
+            may vary depending on the service and work required.
+        </p>
+
+    </div>
+</section>
+
+<style>
+
+/* ================= ROYAL BLUE + GOLD ================= */
+
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 95px 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(245,181,68,.17), transparent 28%),
+        radial-gradient(circle at 90% 80%, rgba(49,87,213,.15), transparent 30%),
+        linear-gradient(135deg, #F4F7FC, #FFFFFF 55%, #EDF2FF);
+}
+
+.home-hero-content {
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero-badge,
+.section-label,
+.pricing-label {
+    display: inline-block;
+    padding: 9px 17px;
+    color: #2443B4;
+    background: #E8EEFF;
+    border: 1px solid #D8E2FF;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.home-hero h1 {
+    max-width: 850px;
+    margin: 25px auto 18px;
+    color: #101B35;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+}
+
+.home-hero h1 span {
+    display: block;
+    color: #3157D5;
+}
+
+.home-hero p {
+    max-width: 690px;
+    margin: 0 auto 30px;
+    color: #64718A;
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.home-hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-hero-buttons .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 27px;
+    border-radius: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.home-hero-buttons .btn-primary {
+    color: white;
+    background: #3157D5;
+    box-shadow: 0 8px 20px rgba(49,87,213,.22);
+}
+
+.home-hero-buttons .btn-primary:hover {
+    background: #2443B4;
+    transform: translateY(-3px);
+}
+
+.home-hero-buttons .btn-outline {
+    color: #3157D5;
+    background: white;
+    border: 1px solid #3157D5;
+}
+
+.home-hero-buttons .btn-outline:hover {
+    color: white;
+    background: #3157D5;
+}
+
+.home-trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 28px;
+    margin-top: 34px;
+    color: #34415A;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.home-trust span::first-letter {
+    color: #168568;
+}
+
+/* ================= POPULAR SERVICES ================= */
+
+.home-services {
+    padding: 75px 0;
+    background: #FFFFFF;
+}
+
+.home-services .section-heading {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.section-heading h2,
+.pricing-heading h2 {
+    margin: 16px 0 10px;
+    color: #101B35;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.section-heading p,
+.pricing-heading p {
+    color: #64718A;
+    line-height: 1.7;
+}
+
+.home-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.home-service-card {
+    padding: 28px 25px;
+    background: #FFFFFF;
+    border: 1px solid #E4E9F2;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(16,27,53,.05);
+    transition: .25s ease;
+}
+
+.home-service-card:hover {
+    transform: translateY(-7px);
+    border-color: #C9D5FF;
+    box-shadow: 0 17px 35px rgba(49,87,213,.12);
+}
+
+.home-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 20px;
+    background: #EDF2FF;
+    border: 1px solid #DFE7FF;
+    border-radius: 16px;
+    font-size: 30px;
+}
+
+.home-service-card h3 {
+    margin-bottom: 10px;
+    color: #101B35;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.home-service-card p {
+    margin-bottom: 18px;
+    color: #64718A;
+    line-height: 1.7;
+}
+
+.home-service-card a {
+    color: #3157D5;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.home-service-card a:hover {
+    color: #2443B4;
+}
+
+.home-services-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 48px;
+    padding: 35px;
+    background: linear-gradient(120deg, #EDF2FF, #F8FAFF);
+    border: 1px solid #DFE7FF;
+    border-radius: 18px;
+}
+
+.home-services-cta h2 {
+    margin: 12px 0 8px;
+    color: #101B35;
+}
+
+.home-services-cta p {
+    margin: 0;
+    color: #64718A;
+}
+
+/* ================= PRICING ================= */
+
+.popular-pricing-section {
+    padding: 80px 0;
+    background: #F4F7FC;
+}
+
+.pricing-heading {
+    margin-bottom: 42px;
+    text-align: center;
+}
+
+.pricing-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.pricing-service-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E4E9F2;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(16,27,53,.06);
+    transition: .25s ease;
+}
+
+.pricing-service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(16,27,53,.12);
+}
+
+.pricing-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 195px;
+}
+
+.plumber-image {
+    background: linear-gradient(135deg, #DCE7FF, #F0F4FF);
+}
+
+.cleaner-image {
+    background: linear-gradient(135deg, #FFF2D9, #FFF9ED);
+}
+
+.electrician-image {
+    background: linear-gradient(135deg, #E2E9FF, #F4F6FF);
+}
+
+.pricing-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 8px 14px;
+    color: #FFFFFF;
+    background: #3157D5;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cleaner-image .pricing-tag {
+    color: #101B35;
+    background: #F5B544;
+}
+
+.service-main-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(16,27,53,.08);
+    font-size: 60px;
+    transition: .25s ease;
+}
+
+.pricing-service-card:hover .service-main-icon {
+    transform: scale(1.08);
+}
+
+.pricing-card-content {
+    padding: 25px 23px;
+    text-align: center;
+}
+
+.pricing-card-content h3 {
+    margin: 0 0 8px;
+    color: #101B35;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.service-price {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 9px;
+    margin: 8px 0 14px;
+}
+
+.service-price strong {
+    color: #3157D5;
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.service-price span {
+    color: #64718A;
+    font-size: 15px;
+}
+
+.pricing-description {
+    min-height: 55px;
+    margin-bottom: 18px;
+    color: #64718A;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.pricing-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #F4F7FC;
+    border: 1px solid #E8EDF7;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.pricing-features span {
+    color: #34415A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pricing-features span::first-letter {
+    color: #168568;
+}
+
+.pricing-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    color: #FFFFFF;
+    background: #3157D5;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.pricing-button:hover {
+    color: #101B35;
+    background: #F5B544;
+}
+
+.pricing-note {
+    margin-top: 24px;
+    color: #64718A;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+    .home-service-grid,
+    .pricing-service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-services-cta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-hero {
+        padding: 58px 15px;
+    }
+
+    .home-hero h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .home-hero p {
+        font-size: 15px;
+    }
+
+    .home-hero-buttons {
+        flex-direction: column;
+    }
+
+    .home-hero-buttons .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .home-trust {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .home-services,
+    .popular-pricing-section {
+        padding: 50px 0;
+    }
+
+    .home-service-grid,
+    .pricing-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-service-card {
+        padding: 24px 20px;
+    }
+
+    .home-services-cta {
+        padding: 25px 20px;
+    }
+
+    .pricing-image {
+        height: 180px;
+    }
+}
+
+</style>
+
+{% endblock %}

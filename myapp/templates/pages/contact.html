@@ -1,0 +1,624 @@
+﻿
+{% extends "services/base.html" %}
+
+{% block title %}Contact Us | AllService{% endblock %}
+
+{% block content %}
+
+<!-- Contact Hero -->
+<section class="contact-hero">
+    <div class="container">
+        <span class="hero-badge">WE'RE HERE TO HELP</span>
+        <h1>Contact AllService</h1>
+        <p>
+            Have a question about our services or a booking?
+            Send us a message and we'll get back to you.
+        </p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <div class="container contact-layout">
+
+        <!-- Contact Information -->
+        <div class="contact-info-panel">
+            <span class="section-label">GET IN TOUCH</span>
+            <h2>Let's Talk About Your Needs</h2>
+
+            <p class="contact-intro">
+                We're here to help you with service enquiries,
+                booking questions and general support.
+            </p>
+
+            <div class="contact-info-item">
+                <div class="contact-info-icon">📧</div>
+                <div>
+                    <h3>Email Support</h3>
+                    <p>Send us your questions through the contact form.</p>
+                </div>
+            </div>
+
+            <div class="contact-info-item">
+                <div class="contact-info-icon">🛠️</div>
+                <div>
+                    <h3>Service Assistance</h3>
+                    <p>Get help with your home service requirements.</p>
+                </div>
+            </div>
+
+            <div class="contact-info-item">
+                <div class="contact-info-icon">📅</div>
+                <div>
+                    <h3>Booking Support</h3>
+                    <p>Ask questions about your booking and its status.</p>
+                </div>
+            </div>
+
+            <div class="contact-note">
+                <strong>Need a home service?</strong>
+                <p>Explore our available services and submit a booking request.</p>
+                <a href="{% url 'services_list' %}" class="text-link">
+                    Explore Services →
+                </a>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+
+            <div class="contact-form-header">
+                <h2>Send Us a Message</h2>
+                <p>Fill out the form below with your enquiry.</p>
+            </div>
+
+            <!-- Django Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Form Errors -->
+            {% if form.errors %}
+                <div class="form-errors">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p>{{ field.label }}: {{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'contact' %}">
+                {% csrf_token %}
+
+                <div class="form-row">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            value="{% if request.POST.name %}{{ request.POST.name }}{% elif request.user.is_authenticated %}{{ request.user.get_full_name }}{% endif %}"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            value="{% if request.POST.email %}{{ request.POST.email }}{% elif request.user.is_authenticated %}{{ request.user.email }}{% endif %}"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <!-- Subject -->
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="What is your enquiry about?"
+                        value="{{ request.POST.subject|default:'' }}"
+                        required
+                    >
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                    <label for="message">Your Message *</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Write your message here..."
+                        required
+                    >{{ request.POST.message|default:'' }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary contact-submit">
+                    Send Message →
+                </button>
+
+                <p class="form-note">
+                    Please provide accurate information so we can assist you.
+                </p>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="contact-cta">
+    <div class="container">
+        <h2>Looking for a Home Service?</h2>
+        <p>Find a service that matches your needs and submit your request.</p>
+
+        <a href="{% url 'services_list' %}" class="btn btn-primary">
+            Browse All Services
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+
+/* ===== AllService Premium Contact Page ===== */
+
+/* CONTACT HERO */
+
+.contact-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 20px 85px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #101b35 0%, #203b78 55%, #3157d5 100%);
+}
+
+.contact-hero::before,
+.contact-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.contact-hero::before {
+    width: 280px;
+    height: 280px;
+    top: -145px;
+    right: -50px;
+}
+
+.contact-hero::after {
+    width: 210px;
+    height: 210px;
+    bottom: -130px;
+    left: -30px;
+}
+
+.contact-hero .container,
+.contact-cta .container {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-hero .hero-badge {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 18px;
+    color: #ffe09a;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.contact-hero h1 {
+    margin: 0 0 15px;
+    color: #fff;
+    font-size: clamp(34px, 5vw, 49px);
+    font-weight: 850;
+    letter-spacing: -1.5px;
+}
+
+.contact-hero p {
+    max-width: 610px;
+    margin: 0 auto;
+    color: #e0e8ff;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    padding: 70px 20px;
+    background: #f5f7fc;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 32px;
+    align-items: start;
+}
+
+/* CONTACT INFORMATION - IMPROVED DESIGN */
+
+.contact-info-panel {
+    padding: 32px 26px;
+    background: #ffffff;
+    border: 1px solid #e5eaf3;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(16,27,53,.05);
+    box-sizing: border-box;
+}
+
+.contact-info-panel .section-label {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #3157d5;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.contact-info-panel h2 {
+    margin: 0 0 18px;
+    color: #14213d;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+    line-height: 1.4;
+}
+
+.contact-intro {
+    margin: 0 0 28px;
+    color: #6b7890;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* SUPPORT ITEMS */
+
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #f9faff;
+    border: 1px solid #e7ebf3;
+    border-radius: 14px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.contact-info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(16,27,53,.07);
+}
+
+.contact-info-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    background: #eef2ff;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.contact-info-item h3 {
+    margin: 0 0 8px;
+    color: #1b2944;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.contact-info-item p {
+    margin: 0;
+    color: #748097;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* EXPLORE SERVICES BOX */
+
+.contact-note {
+    padding: 24px;
+    margin-top: 25px;
+    color: #fff;
+    background: linear-gradient(135deg, #17294d, #3157d5);
+    border-radius: 15px;
+}
+
+.contact-note strong {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.contact-note p {
+    margin: 0 0 17px;
+    color: #e1e9ff;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-note .text-link {
+    display: inline-block;
+    padding: 9px 0;
+    color: #ffe09a;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.contact-note .text-link:hover {
+    text-decoration: underline;
+}
+
+/* CONTACT FORM */
+
+.contact-form-card {
+    padding: 34px;
+    background: #fff;
+    border: 1px solid #e5eaf3;
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(16,27,53,.08);
+}
+
+.contact-form-header {
+    margin-bottom: 26px;
+}
+
+.contact-form-header h2 {
+    margin: 0 0 13px;
+    color: #14213d;
+    font-size: 25px;
+    font-weight: 850;
+}
+
+.contact-form-header p {
+    margin: 0;
+    color: #77839a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-form-card .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.contact-form-card .form-group {
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.contact-form-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #26344d;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.contact-form-card .form-group input,
+.contact-form-card .form-group textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    color: #172033;
+    background: #fbfcff;
+    border: 1px solid #dce3ef;
+    border-radius: 11px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.contact-form-card .form-group input {
+    min-height: 48px;
+}
+
+.contact-form-card .form-group textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.contact-form-card .form-group input:focus,
+.contact-form-card .form-group textarea:focus {
+    background: #fff;
+    border-color: #3157d5;
+    box-shadow: 0 0 0 4px rgba(49,87,213,.10);
+}
+
+/* SUBMIT BUTTON */
+
+.contact-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 51px;
+    border: none;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.contact-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(49,87,213,.20);
+}
+
+.contact-form-card .form-note {
+    margin: 14px 0 0;
+    color: #8994a8;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* FORM ERRORS */
+
+.contact-form-card .form-errors {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    color: #b42335;
+    background: #fff1f2;
+    border: 1px solid #ffd5da;
+    border-radius: 11px;
+    font-size: 13px;
+}
+
+.contact-form-card .form-errors p {
+    margin: 5px 0;
+}
+
+/* BOTTOM CTA */
+
+.contact-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 58px 20px;
+    color: #fff;
+    background: #101b35;
+    text-align: center;
+}
+
+.contact-cta h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 850;
+}
+
+.contact-cta p {
+    margin: 0 0 24px;
+    color: #d0d9ee;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.contact-cta .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 47px;
+    padding: 12px 23px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .contact-info-panel {
+        padding: 28px 24px;
+    }
+
+    .contact-section {
+        padding: 45px 18px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 520px) {
+
+    .contact-hero {
+        padding: 55px 18px 60px;
+    }
+
+    .contact-hero h1 {
+        font-size: 33px;
+        letter-spacing: -.7px;
+    }
+
+    .contact-hero p {
+        font-size: 13px;
+    }
+
+    .contact-info-panel {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .contact-form-card {
+        padding: 24px 18px;
+        border-radius: 17px;
+    }
+
+    .contact-form-card .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-info-item {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .contact-info-icon {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .contact-note {
+        padding: 20px;
+    }
+
+    .contact-cta {
+        padding: 45px 18px;
+    }
+}
+
+</style>
+{% endblock %}

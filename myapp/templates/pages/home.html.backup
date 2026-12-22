@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllService | Home Services</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        nav {
+            background: #123b70;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .hero {
+            padding: 100px 7%;
+            text-align: center;
+            background: linear-gradient(135deg, #123b70, #2677c8);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffb703;
+            color: #111;
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .services {
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .card h3 {
+            margin: 12px 0;
+            color: #123b70;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #123b70;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>AllService</h2>
+
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'services_list' %}">Services</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Professional Home Services at Your Doorstep</h1>
+
+    <p>
+        Book trusted plumbers, electricians, cleaners and other professionals
+        for your home.
+    </p>
+
+    <a href="{% url 'services_list' %}" class="btn">
+        Explore Services
+    </a>
+</section>
+
+<section class="services">
+    <h2>Our Popular Services</h2>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <div style="font-size:40px;">🔧</div>
+            <h3>Plumbing</h3>
+            <p>Reliable plumbing services for your home.</p>
+        </div>
+
+        <div class="card">
+            <div style="font-size:40px;">⚡</div>
+            <h3>Electrical</h3>
+            <p>Professional electrical repair and installation.</p>
+        </div>
+
+        <div class="card">
+            <div style="font-size:40px;">🧹</div>
+            <h3>Home Cleaning</h3>
+            <p>Keep your home clean and comfortable.</p>
+        </div>
+
+        <div class="card">
+            <div style="font-size:40px;">❄️</div>
+            <h3>AC Repair</h3>
+            <p>AC servicing, maintenance and repair.</p>
+        </div>
+
+        <div class="card">
+            <div style="font-size:40px;">🎨</div>
+            <h3>Painting</h3>
+            <p>Give your home a fresh new look.</p>
+        </div>
+
+        <div class="card">
+            <div style="font-size:40px;">🛠️</div>
+            <h3>Appliance Repair</h3>
+            <p>Repair services for household appliances.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 AllService. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

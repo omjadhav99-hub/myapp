@@ -1,0 +1,67 @@
+﻿{% extends "services/base.html" %}
+
+{% block title %}About Us | AllService{% endblock %}
+
+{% block content %}
+
+<section class="services-hero">
+    <div class="container">
+        <span class="hero-badge">ABOUT ALLSERVICE</span>
+        <h1>Your Trusted Home Service Partner</h1>
+        <p>
+            We help you find the right professionals for your everyday
+            home service needs, from repairs and maintenance to cleaning
+            and installations.
+        </p>
+        <a href="{% url 'services_list' %}" class="btn btn-primary">
+            Explore Our Services
+        </a>
+    </div>
+</section>
+
+<section class="services-section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-label">WHO WE ARE</span>
+            <h2>Making Home Services Simple</h2>
+            <p>
+                AllService is designed to make finding and requesting
+                home services easier. Our platform helps customers
+                explore available services and submit booking requests
+                in one convenient place.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏠</div>
+                <h3>Convenience</h3>
+                <p>Explore different home services in one place.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3>Multiple Services</h3>
+                <p>Find options for repairs, cleaning and maintenance.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Easy Booking</h3>
+                <p>Submit your service request with your preferred date and time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services-cta">
+    <div class="container">
+        <h2>How Can We Help You Today?</h2>
+        <p>Explore our services and submit your booking request.</p>
+        <a href="{% url 'services_list' %}" class="btn btn-primary">
+            View All Services
+        </a>
+    </div>
+</section>
+
+{% endblock %}

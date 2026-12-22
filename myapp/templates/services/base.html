@@ -1,0 +1,546 @@
+﻿
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AllService | Premium Home Services{% endblock %}</title>
+    <meta name="description" content="Book trusted home service professionals with AllService.">
+    <meta name="theme-color" content="#101b35">
+
+    <!-- UPDATED FAVICON -->
+    <link rel="icon" type="image/png"
+          href="{% static 'services/images/allservice-logo-transparent.png' %}">
+
+    <link rel="stylesheet" href="{% static 'services/css/style.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        /* ===============================
+           LOGO AND NAVBAR
+        =============================== */
+
+        .navbar .logo {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        /* HEADER LOGO */
+        .navbar .logo-image {
+            display: block;
+            width: 230px;
+            height: 90px;
+            object-fit: contain;
+            object-position: left center;
+            background: transparent;
+        }
+
+        /* FOOTER LOGO */
+        .footer-logo-image {
+            display: block;
+            width: 230px;
+            height: 90px;
+            object-fit: contain;
+            object-position: left center;
+            background: transparent;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* ===============================
+           SOCIAL MEDIA SECTION
+        =============================== */
+
+        .social-section {
+            background: linear-gradient(135deg, #edf2ff, #f8faff);
+            padding: 48px 20px;
+            text-align: center;
+            border-top: 1px solid #e3e9f5;
+        }
+
+        .social-section h3 {
+            color: #101b35;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .social-section p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            color: #3157d5;
+            font-size: 21px;
+            text-decoration: none;
+            box-shadow: 0 5px 18px rgba(16, 27, 53, 0.07);
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: #3157d5;
+            color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(49, 87, 213, 0.22);
+        }
+
+        /* ===============================
+           PREMIUM FOOTER
+        =============================== */
+
+        .footer {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    circle at 10% 0%,
+                    rgba(79, 70, 229, 0.25),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #101b35 0%,
+                    #17294a 55%,
+                    #101b35 100%
+                ) !important;
+
+            color: #e2e8f0;
+            padding-top: 55px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 45px;
+        }
+
+        /* Footer Brand */
+
+        .footer-brand {
+            min-width: 0;
+        }
+
+        .footer-brand p {
+            max-width: 350px;
+            color: #b9c7dd !important;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-top: 15px;
+        }
+
+        /* Footer Headings */
+
+        .footer-links h4 {
+            color: #ffffff !important;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Bullet Point Links */
+
+        .footer-links ul {
+            list-style: disc !important;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 0;
+            padding-left: 20px !important;
+        }
+
+        .footer-links li {
+            color: #f5b544;
+            padding-left: 5px;
+        }
+
+        .footer-links li::marker {
+            color: #f5b544;
+            font-size: 14px;
+        }
+
+        .footer-links li a {
+            color: #cbd5e1 !important;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .footer-links li a:hover {
+            color: #ffffff !important;
+            padding-left: 6px;
+        }
+
+        /* Footer Bottom */
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.13);
+        }
+
+        .footer-bottom-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 18px;
+            padding-bottom: 18px;
+        }
+
+        .footer-bottom p {
+            color: #aebbd0 !important;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* ===============================
+           RESPONSIVE DESIGN
+        =============================== */
+
+        @media (max-width: 768px) {
+
+            .navbar .logo-image {
+                width: 175px;
+                height: 70px;
+            }
+
+            .footer-logo-image {
+                width: 185px;
+                height: 75px;
+            }
+
+            .nav-content {
+                gap: 12px;
+            }
+
+            .social-section {
+                padding: 35px 15px;
+            }
+
+            .footer {
+                padding-top: 38px;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 30px 20px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .navbar .logo-image {
+                width: 150px;
+                height: 65px;
+            }
+
+            .footer-logo-image {
+                width: 165px;
+                height: 70px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+            .social-section h3 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="{% url 'home' %}" class="logo" aria-label="AllService Home">
+            <img src="{% static 'services/images/allservice-logo-transparent.png' %}"
+                 alt="AllService Logo"
+                 class="logo-image">
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'services_list' %}">Services</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+            {% endif %}
+
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+
+            {% if user.is_authenticated %}
+
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline">
+                        Admin Panel
+                    </a>
+                {% else %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline">
+                        Dashboard
+                    </a>
+                {% endif %}
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login_choice' %}" class="btn btn-outline">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="btn btn-primary">
+                    Get Started
+                </a>
+
+            {% endif %}
+
+        </div>
+    </div>
+</header>
+
+
+<!-- ================= DJANGO MESSAGES ================= -->
+
+{% if messages %}
+    <div class="messages container">
+        {% for message in messages %}
+            <div class="message {{ message.tags }}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+
+<!-- ================= SOCIAL MEDIA ================= -->
+
+<section class="social-section">
+    <div class="container">
+
+        <h3>Connect With AllService</h3>
+
+        <p>Follow us for updates, offers and home service tips.</p>
+
+        <div class="social-icons">
+
+    <a href="https://www.instagram.com"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Instagram" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <a href="https://www.facebook.com"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Facebook" title="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+    </a>
+
+    <a href="https://www.youtube.com"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="YouTube" title="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+
+    <a href="https://wa.me"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="WhatsApp" title="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</div>
+    </div>
+</section>
+
+
+<!-- ================= PREMIUM FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <!-- Brand Information -->
+
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}"
+               class="logo footer-logo"
+               aria-label="AllService Home">
+
+                <img src="{% static 'services/images/allservice-logo-transparent.png' %}"
+                     alt="AllService Logo"
+                     class="footer-logo-image">
+
+            </a>
+
+            <p>
+                Your trusted partner for everyday home services.
+                Quality service, reliable professionals and convenient booking.
+                Making your everyday life easier with trusted experts.
+            </p>
+
+        </div>
+
+
+        <!-- Explore Links -->
+
+        <div class="footer-links">
+
+            <h4>Explore</h4>
+
+            <ul>
+                <li>
+                    <a href="{% url 'home' %}">Home</a>
+                </li>
+
+                <li>
+                    <a href="{% url 'services_list' %}">Our Services</a>
+                </li>
+
+                <li>
+                    <a href="{% url 'contact' %}">Contact Us</a>
+                </li>
+            </ul>
+
+        </div>
+
+
+        <!-- Account Links -->
+
+        <div class="footer-links">
+
+            <h4>Your Account</h4>
+
+            <ul>
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_staff %}
+                        <li>
+                            <a href="{% url 'admin_dashboard' %}">
+                                Admin Panel
+                            </a>
+                        </li>
+                    {% else %}
+                        <li>
+                            <a href="{% url 'dashboard' %}">
+                                Dashboard
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    <li>
+                        <a href="{% url 'my_bookings' %}">My Bookings</a>
+                    </li>
+
+                {% else %}
+
+                    <li>
+                        <a href="{% url 'login_choice' %}">Login</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'register' %}">Create Account</a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- Copyright -->
+
+    <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+
+            <p>
+                © {% now "Y" %} AllService. All rights reserved.
+            </p>
+
+            <p>
+                Made with care for your home.
+            </p>
+
+        </div>
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'services/js/script.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

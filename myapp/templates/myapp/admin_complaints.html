@@ -1,0 +1,961 @@
+{% extends "services/base.html" %}
+
+{% block title %}Complaint Management | AllService{% endblock %}
+
+{% block content %}
+
+<div class="admin-complaints-page">
+
+    <div class="admin-complaints-container">
+
+        <!-- HEADER -->
+        <div class="complaints-header">
+
+            <div class="header-content">
+                <span class="header-label">CUSTOMER SUPPORT PANEL</span>
+                <h1>Complaint Management</h1>
+                <p>Review, manage and resolve customer complaints.</p>
+            </div>
+
+            <a href="{% url 'admin_dashboard' %}" class="back-dashboard-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+        <div class="complaints-summary">
+
+            <div class="summary-icon">
+                <span>📋</span>
+            </div>
+
+            <div class="summary-content">
+                <span class="summary-label">TOTAL COMPLAINTS</span>
+                <h2>{{ total_complaints }}</h2>
+                <p>Customer complaints received</p>
+            </div>
+
+            <div class="summary-decoration">SUPPORT</div>
+
+        </div>
+
+
+        <!-- COMPLAINT LIST -->
+        <div class="complaints-section-heading">
+
+            <div>
+                <h2>Customer Complaints</h2>
+                <p>Review complaint details and update the resolution status.</p>
+            </div>
+
+        </div>
+
+
+        {% for complaint in complaints %}
+
+        <div class="admin-complaint-card">
+
+            <!-- CARD HEADER -->
+            <div class="complaint-card-header">
+
+                <div class="complaint-title-area">
+
+                    <span class="complaint-id-label">
+                        COMPLAINT #{{ complaint.id }}
+                    </span>
+
+                    <h2>{{ complaint.subject }}</h2>
+
+                    <span class="submitted-date">
+                        🕒 {{ complaint.created_at|date:"d M Y, h:i A" }}
+                    </span>
+
+                </div>
+
+                <div class="current-status status-{{ complaint.status|lower }}">
+                    <span class="status-dot"></span>
+                    {{ complaint.get_status_display }}
+                </div>
+
+            </div>
+
+
+            <!-- DETAILS -->
+            <div class="complaint-info-grid">
+
+                <div class="complaint-info-item">
+
+                    <div class="info-icon customer-icon">👤</div>
+
+                    <div class="info-text">
+                        <span>Customer</span>
+                        <strong>{{ complaint.customer.username }}</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="complaint-info-item">
+
+                    <div class="info-icon booking-icon">📑</div>
+
+                    <div class="info-text">
+                        <span>Booking ID</span>
+                        <strong>#{{ complaint.booking.id }}</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="complaint-info-item">
+
+                    <div class="info-icon service-icon">🛠️</div>
+
+                    <div class="info-text">
+                        <span>Service</span>
+                        <strong>{{ complaint.booking.get_service_display }}</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="complaint-info-item">
+
+                    <div class="info-icon provider-icon">🤝</div>
+
+                    <div class="info-text">
+                        <span>Provider</span>
+
+                        <strong>
+                            {% if complaint.provider %}
+                                {{ complaint.provider.user.username }}
+                            {% else %}
+                                Provider not available
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER COMPLAINT -->
+            <div class="customer-complaint-section">
+
+                <div class="section-title">
+
+                    <div class="section-title-icon">📝</div>
+
+                    <div>
+                        <h3>Customer Complaint</h3>
+                        <span>Complaint details submitted by customer</span>
+                    </div>
+
+                </div>
+
+                <div class="complaint-message">
+                    {{ complaint.description }}
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN UPDATE FORM -->
+            <div class="admin-update-section">
+
+                <div class="section-title">
+
+                    <div class="section-title-icon admin-icon">⚙️</div>
+
+                    <div>
+                        <h3>Manage Complaint</h3>
+                        <span>Update status and send your response</span>
+                    </div>
+
+                </div>
+
+
+                <form method="post" class="complaint-update-form">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="complaint_id"
+                           value="{{ complaint.id }}">
+
+
+                    <!-- STATUS -->
+                    <div class="form-group">
+
+                        <label for="status-{{ complaint.id }}">
+                            Complaint Status
+                        </label>
+
+                        <div class="select-wrapper">
+
+                            <select name="status"
+                                    id="status-{{ complaint.id }}"
+                                    class="status-select">
+
+                                {% for value, label in complaint_status_choices %}
+
+                                    <option value="{{ value }}"
+                                        {% if complaint.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADMIN RESPONSE -->
+                    <div class="form-group">
+
+                        <label for="response-{{ complaint.id }}">
+                            Admin Response
+                        </label>
+
+                        <textarea name="admin_response"
+                                  id="response-{{ complaint.id }}"
+                                  rows="5"
+                                  placeholder="Write your response to the customer..."
+                                  class="admin-response-textarea">{{ complaint.admin_response }}</textarea>
+
+                        <span class="textarea-hint">
+                            Your response will be visible to the customer in their complaint history.
+                        </span>
+
+                    </div>
+
+
+                    <!-- SAVE -->
+                    <div class="form-footer">
+
+                        <button type="submit" class="save-complaint-btn">
+
+                            <span class="save-icon">✓</span>
+
+                            Save Complaint Update
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+
+        <!-- EMPTY STATE -->
+        <div class="empty-complaints-card">
+
+            <div class="empty-complaints-icon">📭</div>
+
+            <h2>No Complaints Yet</h2>
+
+            <p>
+                Customer complaints will appear here when they are submitted.
+            </p>
+
+            <a href="{% url 'admin_dashboard' %}" class="empty-back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+/* =====================================
+   MAIN PAGE
+===================================== */
+
+.admin-complaints-page {
+    min-height: 80vh;
+    padding: 40px 0 70px;
+    background: #f4f6fb;
+}
+
+.admin-complaints-container {
+    width: min(1200px, 94%);
+    margin: auto;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.complaints-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.header-label {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+    margin-bottom: 10px;
+}
+
+.header-content h1 {
+    margin: 0;
+    color: #14213d;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -.7px;
+}
+
+.header-content p {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.back-dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 18px;
+    color: #fff;
+    background: #172554;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.back-dashboard-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   SUMMARY CARD
+===================================== */
+
+.complaints-summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    padding: 28px;
+    margin-bottom: 35px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb, #4f46e5);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(37,99,235,.18);
+    color: #fff;
+}
+
+.summary-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    font-size: 29px;
+}
+
+.summary-content {
+    position: relative;
+    z-index: 2;
+}
+
+.summary-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    color: #dbeafe;
+}
+
+.summary-content h2 {
+    margin: 5px 0;
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.summary-content p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+.summary-decoration {
+    position: absolute;
+    right: 25px;
+    bottom: -15px;
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: -5px;
+    color: rgba(255,255,255,.08);
+}
+
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.complaints-section-heading {
+    margin-bottom: 20px;
+}
+
+.complaints-section-heading h2 {
+    margin: 0 0 7px;
+    color: #14213d;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.complaints-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   COMPLAINT CARD
+===================================== */
+
+.admin-complaint-card {
+    margin-bottom: 25px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e5eaf2;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(15,23,42,.045);
+    transition: .25s ease;
+}
+
+.admin-complaint-card:hover {
+    box-shadow: 0 12px 35px rgba(15,23,42,.07);
+}
+
+
+/* =====================================
+   CARD HEADER
+===================================== */
+
+.complaint-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 25px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.complaint-id-label {
+    display: inline-block;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.complaint-title-area h2 {
+    margin: 0 0 10px;
+    color: #172554;
+    font-size: 21px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.submitted-date {
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+.current-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-pending {
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+.status-under_review {
+    color: #1d4ed8;
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+}
+
+.status-resolved {
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+
+/* =====================================
+   DETAILS GRID
+===================================== */
+
+.complaint-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    padding: 25px;
+}
+
+.complaint-info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+}
+
+.info-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.customer-icon {
+    background: #eff6ff;
+}
+
+.booking-icon {
+    background: #f5f3ff;
+}
+
+.service-icon {
+    background: #ecfdf5;
+}
+
+.provider-icon {
+    background: #fff7ed;
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.info-text span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.info-text strong {
+    color: #172554;
+    font-size: 13px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   SECTION TITLES
+===================================== */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-title-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #eff6ff;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.admin-icon {
+    background: #f5f3ff;
+}
+
+.section-title h3 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.section-title span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   CUSTOMER COMPLAINT
+===================================== */
+
+.customer-complaint-section {
+    padding: 25px;
+    margin: 0 25px 25px;
+    background: #fff8f1;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+}
+
+.customer-complaint-section .section-title-icon {
+    background: #ffedd5;
+}
+
+.complaint-message {
+    padding: 18px;
+    color: #7c2d12;
+    background: #fff;
+    border: 1px solid #ffedd5;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   ADMIN UPDATE SECTION
+===================================== */
+
+.admin-update-section {
+    padding: 25px;
+    margin: 0 25px 25px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf2;
+    border-radius: 16px;
+}
+
+.complaint-update-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: #172554;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.status-select {
+    width: 100%;
+    padding: 14px 16px;
+    color: #172554;
+    background: #fff;
+    border: 1px solid #dbe2ee;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.status-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37,99,235,.10);
+}
+
+
+.admin-response-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 130px;
+    padding: 16px;
+    color: #172554;
+    background: #fff;
+    border: 1px solid #dbe2ee;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+    transition: .2s ease;
+}
+
+.admin-response-textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37,99,235,.10);
+}
+
+.admin-response-textarea::placeholder {
+    color: #94a3b8;
+}
+
+.textarea-hint {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   SAVE BUTTON
+===================================== */
+
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.save-complaint-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(37,99,235,.20);
+    transition: .25s ease;
+}
+
+.save-complaint-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37,99,235,.28);
+}
+
+.save-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.2);
+    border-radius: 50%;
+}
+
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.empty-complaints-card {
+    padding: 60px 25px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5eaf2;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(15,23,42,.04);
+}
+
+.empty-complaints-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    background: #eff6ff;
+    border-radius: 22px;
+    font-size: 35px;
+}
+
+.empty-complaints-card h2 {
+    margin: 0 0 10px;
+    color: #172554;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.empty-complaints-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.empty-back-btn {
+    display: inline-flex;
+    padding: 12px 18px;
+    margin-top: 15px;
+    color: #fff;
+    background: #2563eb;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .complaint-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .admin-complaints-page {
+        padding: 25px 0 45px;
+    }
+
+    .admin-complaints-container {
+        width: calc(100% - 22px);
+    }
+
+    .header-content h1 {
+        font-size: 27px;
+    }
+
+    .complaints-header {
+        align-items: stretch;
+    }
+
+    .back-dashboard-btn {
+        justify-content: center;
+    }
+
+    .complaints-summary {
+        padding: 20px;
+        gap: 15px;
+        border-radius: 16px;
+    }
+
+    .summary-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 23px;
+        border-radius: 14px;
+    }
+
+    .summary-content h2 {
+        font-size: 29px;
+    }
+
+    .summary-decoration {
+        font-size: 55px;
+    }
+
+    .complaint-card-header {
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    .complaint-title-area h2 {
+        font-size: 18px;
+    }
+
+    .complaint-info-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .customer-complaint-section,
+    .admin-update-section {
+        margin: 0 15px 20px;
+        padding: 18px;
+    }
+
+    .complaint-message {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .form-footer {
+        width: 100%;
+    }
+
+    .save-complaint-btn {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+{% endblock %}

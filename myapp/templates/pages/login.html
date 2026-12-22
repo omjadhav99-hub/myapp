@@ -1,0 +1,338 @@
+
+{% extends 'services/base.html' %}
+{% load static %}
+
+{% block title %}Login | AllService{% endblock %}
+
+{% block content %}
+<section class="form-section login-section">
+    <div class="login-card">
+
+        <a href="{% url 'home' %}" class="login-brand">
+            <span class="login-brand-icon">⌂</span>
+            <span>All<span class="login-brand-accent">Service</span></span>
+        </a>
+
+        <div class="login-heading">
+            <div class="hero-card-icon login-icon">🔐</div>
+            <span class="section-label">WELCOME BACK</span>
+            <h1>Login to your account</h1>
+            <p>Access your bookings and manage your home services.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    value="{{ request.POST.username|default:'' }}"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="form-group">
+                <div class="login-label-row">
+                    <label for="password">Password</label>
+                    <span class="login-secure-label">Secure login</span>
+                </div>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="password-toggle"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >Show</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 login-submit">
+                Login to Account <span aria-hidden="true">→</span>
+            </button>
+        </form>
+
+        <div class="login-divider">
+            <span>NEW TO ALLSERVICE?</span>
+        </div>
+
+        <a href="{% url 'register' %}" class="login-register-link">
+            Create your account <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="login-home-link">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+        <p class="login-security-note">
+            Your account helps you manage your service bookings in one place.
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.login-section {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 18px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(49,87,213,.12), transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(245,158,11,.10), transparent 30%),
+        #f5f7fc;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 455px;
+    padding: 36px;
+    margin: auto;
+    background: #fff;
+    border: 1px solid #e5eaf3;
+    border-radius: 25px;
+    box-shadow: 0 25px 75px rgba(16,27,53,.11);
+}
+
+.login-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    color: #101b35;
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.login-brand:hover {
+    color: #101b35;
+}
+
+.login-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    color: #fff;
+    background: linear-gradient(135deg, #3157d5, #5279f0);
+    border-radius: 14px;
+    font-size: 28px;
+}
+
+.login-brand-accent {
+    color: #3157d5;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-heading .login-icon {
+    margin: 0 auto 17px;
+}
+
+.login-heading .section-label {
+    margin-bottom: 12px;
+}
+
+.login-heading h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(25px, 4vw, 31px);
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.login-heading p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.login-card .form-group {
+    margin-bottom: 21px;
+}
+
+.login-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.login-label-row label {
+    color: #26344d;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.login-secure-label {
+    color: #0d9467;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 72px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 7px 9px;
+    color: #3157d5;
+    background: #eef2ff;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    background: #e0e7ff;
+}
+
+.login-submit {
+    min-height: 51px;
+    margin-top: 5px;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 27px 0 16px;
+    color: #8792a6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #e7ebf3;
+}
+
+.login-register-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 47px;
+    color: #3157d5;
+    background: #f5f7ff;
+    border: 1px solid #dfe6ff;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.login-register-link:hover {
+    background: #edf1ff;
+}
+
+.login-home-link {
+    margin-top: 23px;
+    text-align: center;
+}
+
+.login-home-link a {
+    color: #68758d;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.login-home-link a:hover {
+    color: #3157d5;
+}
+
+.login-security-note {
+    margin: 22px 0 0;
+    padding-top: 17px;
+    color: #8a95a8;
+    border-top: 1px solid #edf0f5;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .login-section {
+        min-height: auto;
+        padding: 30px 14px;
+    }
+
+    .login-card {
+        padding: 27px 21px;
+        border-radius: 20px;
+    }
+
+    .login-brand {
+        margin-bottom: 25px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const passwordInput = document.getElementById("password");
+    const toggleButton = document.getElementById("togglePassword");
+
+    if (passwordInput && toggleButton) {
+        toggleButton.addEventListener("click", function () {
+            const isHidden = passwordInput.type === "password";
+
+            passwordInput.type = isHidden ? "text" : "password";
+            toggleButton.textContent = isHidden ? "Hide" : "Show";
+            toggleButton.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+            toggleButton.setAttribute("aria-pressed", String(isHidden));
+        });
+    }
+});
+</script>
+{% endblock %}

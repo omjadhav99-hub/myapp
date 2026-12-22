@@ -1,0 +1,185 @@
+﻿```html
+{% extends "services/base.html" %}
+
+{% block title %}Contact Us | AllService{% endblock %}
+
+{% block content %}
+
+<!-- Contact Hero -->
+<section class="contact-hero">
+    <div class="container">
+        <span class="hero-badge">WE'RE HERE TO HELP</span>
+        <h1>Contact AllService</h1>
+        <p>
+            Have a question about our services or a booking?
+            Send us a message and we'll get back to you.
+        </p>
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <div class="container contact-layout">
+
+        <!-- Contact Information -->
+        <div class="contact-info-panel">
+
+            <span class="section-label">GET IN TOUCH</span>
+            <h2>Let's Talk About Your Needs</h2>
+
+            <p class="contact-intro">
+                We're here to help you with service enquiries,
+                booking questions and general support.
+            </p>
+
+            <div class="contact-info-item">
+                <div class="contact-info-icon">ðŸ“§</div>
+                <div>
+                    <h3>Email Support</h3>
+                    <p>Send us your questions through the contact form.</p>
+                </div>
+            </div>
+
+            <div class="contact-info-item">
+                <div class="contact-info-icon">ðŸ› ï¸</div>
+                <div>
+                    <h3>Service Assistance</h3>
+                    <p>Get help with your home service requirements.</p>
+                </div>
+            </div>
+
+            <div class="contact-info-item">
+                <div class="contact-info-icon">ðŸ“…</div>
+                <div>
+                    <h3>Booking Support</h3>
+                    <p>Ask questions about your booking and its status.</p>
+                </div>
+            </div>
+
+            <div class="contact-note">
+                <strong>Need a home service?</strong>
+                <p>Explore our available services and submit a booking request.</p>
+
+                <a href="{% url 'services_list' %}" class="text-link">
+                    Explore Services â†’
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+
+            <div class="contact-form-header">
+                <h2>Send Us a Message</h2>
+                <p>Fill out the form below with your enquiry.</p>
+            </div>
+
+            <!-- Django Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Form Errors -->
+            {% if form.errors %}
+                <div class="form-errors">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p>{{ field.label }}: {{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'contact' %}">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            value="{{ request.POST.name|default_if_none:"" }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            value="{{ request.POST.email|default:request.user.email }}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="What is your enquiry about?"
+                        value="{{ request.POST.subject|default:'' }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message *</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Write your message here..."
+                        required
+                    >{{ request.POST.message|default:'' }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary contact-submit">
+                    Send Message â†’
+                </button>
+
+                <p class="form-note">
+                    Please provide accurate information so we can assist you.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Bottom CTA -->
+<section class="contact-cta">
+    <div class="container">
+        <h2>Looking for a Home Service?</h2>
+        <p>Find a service that matches your needs and submit your request.</p>
+
+        <a href="{% url 'services_list' %}" class="btn btn-primary">
+            Browse All Services
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+```

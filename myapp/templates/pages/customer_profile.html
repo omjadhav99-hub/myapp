@@ -1,0 +1,230 @@
+
+{% extends "services/base.html" %}
+
+{% block title %}Edit Profile | AllService{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-section {
+    min-height: 75vh;
+    padding: 55px 15px;
+    background: #f5f7fc;
+}
+
+.profile-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(20,33,61,.07);
+}
+
+.profile-card h1 {
+    margin: 0 0 8px;
+    color: #14213d;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.profile-subtitle {
+    margin-bottom: 28px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce2ed;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67,97,238,.1);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.save-profile-btn,
+.back-btn {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.save-profile-btn {
+    background: #4361ee;
+    color: white;
+}
+
+.back-btn {
+    background: #edf2ff;
+    color: #4165df;
+}
+
+.profile-message {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #edf2ff;
+    color: #3451d1;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .profile-card {
+        padding: 23px 17px;
+    }
+
+    .profile-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+}
+</style>
+
+<section class="profile-section">
+    <div class="profile-card">
+
+        <h1>Edit Your Profile</h1>
+        <p class="profile-subtitle">
+            Update your personal and contact details.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="profile-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="profile-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+            <label>First Name (Optional)</label>
+            <input
+                type="text"
+                name="first_name"
+                value="{{ customer.first_name }}"
+                placeholder="Enter first name"
+            >            
+        </div>
+
+            <div class="form-group">
+                <label>Last Name (Optional)</label>
+            <input
+                type="text"
+                name="last_name"
+                value="{{ customer.last_name }}"
+                placeholder="Enter last name"
+            >
+            </div>
+
+            <div class="form-group full-width">
+                <label>Email Address *</label>
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ customer.email }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label>Mobile Number *</label>
+                <input
+                    type="tel"
+                    name="phone"
+                    value="{{ profile.phone }}"
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    required
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label>Full Address *</label>
+                <textarea
+                    name="address"
+                    required
+                >{{ profile.address }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Service Requirement</label>
+                <textarea
+                    name="requirement"
+                >{{ profile.requirement }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <div class="profile-actions">
+                    <button type="submit" class="save-profile-btn">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'dashboard' %}" class="back-btn">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+{% endblock %}

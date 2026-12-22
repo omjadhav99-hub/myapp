@@ -1,0 +1,424 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AllService | Premium Home Services{% endblock %}</title>
+
+    <meta name="description" content="Book trusted home service professionals with AllService.">
+    <meta name="theme-color" content="#101b35">
+
+    <!-- Website Favicon -->
+    <link rel="icon" type="image/png"
+          href="{% static 'services/images/allservice-logo-transparent.png' %}">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'services/css/style.css' %}">
+
+    <!-- Font Awesome Social Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        /* HEADER */
+        .as-header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .as-brand {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .as-logo-image {
+            display: block;
+            width: 190px;
+            height: 75px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .as-navigation {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .as-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .as-header-actions form {
+            margin: 0;
+        }
+
+        .as-footer-logo-image {
+            width: 190px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        /* SOCIAL MEDIA */
+        .as-social-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: #f7f9fc;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .as-social-section h3 {
+            color: #101b35;
+            font-size: 21px;
+            margin: 0 0 8px;
+        }
+
+        .as-social-section p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 20px;
+        }
+
+        .as-social-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .as-social-icon {
+            width: 46px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ffffff;
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(16, 27, 53, 0.09);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .as-social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(16, 27, 53, 0.15);
+        }
+
+        .as-social-instagram { color: #E1306C; }
+        .as-social-facebook { color: #1877F2; }
+        .as-social-youtube { color: #FF0000; }
+        .as-social-whatsapp { color: #25D366; }
+        .as-social-linkedin { color: #0A66C2; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .as-header-inner {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .as-logo-image {
+                width: 145px;
+                height: 60px;
+            }
+
+            .as-navigation {
+                gap: 15px;
+            }
+
+            .as-header-actions {
+                gap: 7px;
+            }
+
+            .as-social-section {
+                padding: 25px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .as-logo-image {
+                width: 125px;
+                height: 55px;
+            }
+
+            .as-footer-logo-image {
+                width: 160px;
+            }
+
+            .as-social-icons {
+                gap: 12px;
+            }
+
+            .as-social-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="as-header">
+    <div class="as-container as-header-inner">
+
+        <!-- AllService Logo -->
+        <a href="{% url 'home' %}" class="as-brand" aria-label="AllService Home">
+            <img
+                src="{% static 'services/images/allservice-logo-transparent.png' %}"
+                alt="AllService Logo"
+                class="as-logo-image"
+            >
+        </a>
+
+        <!-- Mobile Menu -->
+        <button class="as-menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="as-navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation -->
+        <nav class="as-navigation" id="as-navigation">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'services_list' %}">Services</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+            {% endif %}
+
+            <a href="{% url 'contact' %}">Contact</a>
+
+        </nav>
+
+        <!-- Account Buttons -->
+        <div class="as-header-actions">
+
+            {% if user.is_authenticated %}
+
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}"
+                       class="as-btn as-btn-outline">
+                        Admin Panel
+                    </a>
+                {% else %}
+                    <a href="{% url 'dashboard' %}"
+                       class="as-btn as-btn-outline">
+                        Dashboard
+                    </a>
+                {% endif %}
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="as-btn as-btn-primary">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="as-btn as-btn-outline">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="as-btn as-btn-primary">
+                    Get Started <span aria-hidden="true">→</span>
+                </a>
+
+            {% endif %}
+
+        </div>
+    </div>
+</header>
+
+<!-- ================= DJANGO MESSAGES ================= -->
+
+{% if messages %}
+    <div class="as-container as-messages" aria-live="polite">
+        {% for message in messages %}
+            <div class="as-message {{ message.tags }}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main id="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= SOCIAL MEDIA ================= -->
+
+<section class="as-social-section">
+    <div class="as-container">
+
+        <h3>Connect With AllService</h3>
+
+        <p>Follow us for updates, offers and home service tips.</p>
+
+        <div class="as-social-icons">
+
+            <a href="#" class="as-social-icon as-social-instagram"
+               aria-label="Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#" class="as-social-icon as-social-facebook"
+               aria-label="Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#" class="as-social-icon as-social-youtube"
+               aria-label="YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+
+            <a href="#" class="as-social-icon as-social-whatsapp"
+               aria-label="WhatsApp" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a href="#" class="as-social-icon as-social-linkedin"
+               aria-label="LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="as-footer">
+
+    <div class="as-container as-footer-grid">
+
+        <!-- Footer About -->
+        <div class="as-footer-about">
+
+            <a href="{% url 'home' %}"
+               class="as-brand as-footer-brand"
+               aria-label="AllService Home">
+
+                <img
+                    src="{% static 'services/images/allservice-logo-transparent.png' %}"
+                    alt="AllService Logo"
+                    class="as-logo-image as-footer-logo-image"
+                >
+            </a>
+
+            <p>
+                Your trusted partner for everyday home services.
+                Book reliable professionals and manage your service
+                requests in one place.
+            </p>
+
+            <div class="as-footer-trust">
+                <span>✓ Trusted Service</span>
+                <span>✓ Easy Booking</span>
+            </div>
+
+        </div>
+
+        <!-- Quick Links -->
+        <div class="as-footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'services_list' %}">All Services</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                <li><a href="{% url 'my_bookings' %}">My Bookings</a></li>
+            </ul>
+        </div>
+
+        <!-- Our Services -->
+        <div class="as-footer-links">
+            <h3>Our Services</h3>
+            <ul>
+                <li><a href="{% url 'services_list' %}">Plumbing</a></li>
+                <li><a href="{% url 'services_list' %}">Home Cleaning</a></li>
+                <li><a href="{% url 'services_list' %}">Painting</a></li>
+                <li><a href="{% url 'services_list' %}">Electrical Services</a></li>
+                <li><a href="{% url 'services_list' %}">AC Repair</a></li>
+            </ul>
+        </div>
+
+        <!-- Account Links -->
+        <div class="as-footer-links">
+            <h3>Your Account</h3>
+            <ul>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li><a href="{% url 'my_bookings' %}">My Bookings</a></li>
+
+                    {% if user.is_staff %}
+                        <li><a href="{% url 'admin_dashboard' %}">Admin Panel</a></li>
+                    {% endif %}
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'register' %}">Create Account</a></li>
+                {% endif %}
+
+                <li><a href="{% url 'contact' %}">Help & Support</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="as-footer-bottom">
+        <div class="as-container as-footer-bottom-inner">
+            <p>© {% now "Y" %} AllService. All rights reserved.</p>
+            <p>Made with <span class="as-footer-heart">♥</span> for your home.</p>
+        </div>
+    </div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'services/js/script.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.querySelector(".as-menu-toggle");
+    const navigation = document.getElementById("as-navigation");
+
+    if (toggle && navigation) {
+        toggle.addEventListener("click", function () {
+            const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
+            toggle.setAttribute("aria-expanded", String(!isOpen));
+            navigation.classList.toggle("is-open", !isOpen);
+        });
+    }
+});
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

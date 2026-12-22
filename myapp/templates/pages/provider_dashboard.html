@@ -1,0 +1,582 @@
+
+{% extends "services/base.html" %}
+
+{% block content %}
+
+<style>
+.provider-dashboard {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.provider-header {
+    background: linear-gradient(135deg, #172554, #3157d5);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.provider-header h1 {
+    margin: 0 0 10px;
+}
+
+.provider-header p {
+    margin: 8px 0;
+}
+
+/* CUSTOMER RATINGS */
+.rating-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.rating-card h2 {
+    color: #172554;
+    margin-top: 0;
+}
+
+.rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.rating-summary h1 {
+    color: #f5a623;
+    font-size: 40px;
+    margin: 5px 0;
+}
+
+.rating-summary p {
+    color: #64748b;
+}
+
+.rating-breakdown {
+    max-width: 500px;
+    margin-top: 15px;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+    color: #475569;
+}
+
+.rating-row span:first-child {
+    width: 45px;
+}
+
+.rating-bar {
+    flex: 1;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.rating-fill {
+    width: 100%;
+    height: 9px;
+    accent-color: #f5a623;
+}
+
+.rating-count {
+    width: 35px;
+    text-align: right;
+}
+
+.no-rating {
+    color: #64748b;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* CUSTOMER REVIEW COMMENTS */
+.review-list {
+    margin-top: 25px;
+}
+
+.review-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.review-item h4 {
+    margin: 0 0 8px;
+    color: #172554;
+}
+
+.review-item p {
+    color: #475569;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.review-date {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* STATISTICS */
+.provider-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin: 8px 0;
+    color: #3157d5;
+}
+
+.stat-card p {
+    color: #64748b;
+    margin: 0;
+}
+
+/* BOOKINGS */
+.booking-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.booking-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.booking-top h3 {
+    margin: 0;
+    color: #172554;
+}
+
+.booking-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.booking-details p {
+    margin: 5px 0;
+    color: #475569;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.booking-details strong {
+    color: #172554;
+}
+
+.booking-details a {
+    color: #3157d5;
+    text-decoration: none;
+}
+
+.booking-details a:hover {
+    text-decoration: underline;
+}
+
+.full-address {
+    grid-column: 1 / -1;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+}
+
+.status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #fff4dc;
+    color: #a15c00;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.action-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-form button {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    color: white;
+    background: #3157d5;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.action-form button:hover {
+    opacity: 0.9;
+}
+
+.action-form .complete-btn {
+    background: #15945b;
+}
+
+.empty-state {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    color: #64748b;
+}
+
+@media(max-width: 700px) {
+    .provider-dashboard {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .provider-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .booking-details {
+        grid-template-columns: 1fr;
+    }
+
+    .full-address {
+        grid-column: auto;
+    }
+
+    .action-form {
+        flex-direction: column;
+    }
+
+    .action-form button {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="provider-dashboard">
+
+    <!-- Welcome Header -->
+    <div class="provider-header">
+
+        <h1>
+            Welcome,
+            {{ request.user.first_name|default:request.user.username }} 👋
+        </h1>
+
+        <p>Service Provider Dashboard</p>
+
+        <p>
+            Your Service:
+            <strong>{{ provider.get_service_display }}</strong>
+        </p>
+
+    </div>
+
+    <!-- MY CUSTOMER RATINGS -->
+    <div class="rating-card">
+
+        <h2>⭐ My Customer Ratings</h2>
+
+        {% if total_reviews > 0 %}
+
+            <div class="rating-summary">
+
+                <h1>⭐ {{ average_rating }}/5</h1>
+
+                <p>
+                    Based on {{ total_reviews }} Customer Reviews
+                </p>
+
+            </div>
+
+            <div class="rating-breakdown">
+
+                {% for star, count in rating_breakdown.items %}
+
+                    <div class="rating-row">
+
+                        <span>{{ star }} ⭐</span>
+
+                        <div class="rating-bar">
+                    <progress class="rating-fill"
+                          max="100"
+                          value="{% widthratio count total_reviews 100 %}">
+                    </progress>
+                        </div>
+
+                        <span class="rating-count">{{ count }}</span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- CUSTOMER WRITTEN REVIEWS -->
+<div class="review-list">
+
+    <h3>Customer Feedback</h3>
+
+    {% for review in customer_reviews %}
+
+        <div class="review-item">
+
+            <h4>
+                {{ review.customer.get_full_name|default:review.customer.username }}
+            </h4>
+
+            <p>
+                ⭐ {{ review.rating }}/5
+            </p>
+
+            {% if review.comment %}
+                <p>{{ review.comment }}</p>
+            {% else %}
+                <p>No written comment provided.</p>
+            {% endif %}
+
+            <span class="review-date">
+                {{ review.created_at|date:"d M Y" }}
+            </span>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+        {% else %}
+
+            <div class="no-rating">
+                <h3>⭐ No Ratings Yet</h3>
+                <p>
+                    Customer reviews will appear here
+                    after your completed services are rated.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Statistics -->
+    <div class="provider-stats">
+
+        <div class="stat-card">
+            <p>Total Jobs</p>
+            <h2>{{ total_bookings }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Jobs</p>
+            <h2>{{ pending_bookings }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Confirmed Jobs</p>
+            <h2>{{ confirmed_bookings }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Jobs</p>
+            <h2>{{ completed_bookings }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Assigned Bookings -->
+    <h2>My Service Requests</h2>
+
+    <p>Here are the customer bookings assigned to you.</p>
+
+    {% for booking in bookings %}
+
+    <div class="booking-card">
+
+        <div class="booking-top">
+
+            <h3>
+                Booking #{{ booking.id }} -
+                {{ booking.get_service_display }}
+            </h3>
+
+            <span class="status">
+                {{ booking.get_status_display }}
+            </span>
+
+        </div>
+
+        <div class="booking-details">
+
+            <!-- Customer Name -->
+            <p>
+                <strong>Customer:</strong>
+                {{ booking.customer_name|default:booking.user.username }}
+            </p>
+
+            <!-- Customer Phone -->
+            <p>
+                <strong>Phone:</strong>
+
+                {% if booking.phone %}
+                    <a href="tel:{{ booking.phone }}">
+                        {{ booking.phone }}
+                    </a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+
+            <!-- Customer Email -->
+            <p>
+                <strong>Email:</strong>
+
+                {% with customer_email=booking.email|default:booking.user.email %}
+                    {% if customer_email %}
+                        <a href="mailto:{{ customer_email }}">
+                            {{ customer_email }}
+                        </a>
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                {% endwith %}
+            </p>
+
+            <!-- Service Date -->
+            <p>
+                <strong>Service Date:</strong>
+                {{ booking.booking_date|date:"d M Y" }}
+            </p>
+
+            <!-- Service Time -->
+            <p>
+                <strong>Service Time:</strong>
+                {{ booking.booking_time|time:"h:i A" }}
+            </p>
+
+            <!-- Service Price -->
+            <p>
+                <strong>Work Scope &amp; Price:</strong>
+                {{ booking.get_work_scope_display|default:"Standard Work" }} · ₹{{ booking.price }}
+            </p>
+
+            <!-- Full Address -->
+            <div class="full-address">
+
+                <p>
+                    <strong>Full Customer Address:</strong>
+                </p>
+
+                {% if booking.address %}
+                    <p>{{ booking.address }}</p>
+                {% else %}
+                    <p>Customer address not provided.</p>
+                {% endif %}
+
+            </div>
+
+            <!-- Customer Description -->
+            <p>
+                <strong>Description:</strong>
+
+                {% if booking.description %}
+                    {{ booking.description }}
+                {% else %}
+                    No description
+                {% endif %}
+            </p>
+
+        </div>
+
+        <!-- Booking Actions -->
+
+        {% if booking.status == "pending" %}
+
+            <form method="POST"
+                  action="{% url 'provider_update_booking' booking.id %}"
+                  class="action-form">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="status" value="confirmed">
+
+                <button type="submit">
+                    ✓ Accept / Confirm Job
+                </button>
+
+            </form>
+
+        {% elif booking.status == "confirmed" %}
+
+            <form method="POST"
+                  action="{% url 'provider_update_booking' booking.id %}"
+                  class="action-form">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="status" value="completed">
+
+                <button type="submit" class="complete-btn">
+                    ✓ Mark as Completed
+                </button>
+
+            </form>
+
+        {% elif booking.status == "completed" %}
+
+            <p style="color:green;font-weight:bold;margin-top:20px;">
+                ✓ This service has been completed.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-state">
+
+        <h2>📋 No Service Requests Yet</h2>
+
+        <p>
+            Jab admin tumhe koi service assign karega,
+            woh yahan show hogi.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
