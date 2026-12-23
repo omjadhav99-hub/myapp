@@ -1,2 +1,10 @@
+[project]
+name = "all-service"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django==6.1.2",
+]
+
 [tool.vercel]
 entrypoint = "config.wsgi:application"
