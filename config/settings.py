@@ -25,7 +25,15 @@ SECRET_KEY = 'django-insecure-y-c@r-1%siaqbh(08ma1xlzp(=%kl6y0e6u2$o*c2!76ge)ri$
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".vercel.app",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.vercel.app",
+]
 
 
 # Application definition
@@ -40,7 +48,7 @@ INSTALLED_APPS = [
     'myapp',
 ]
 
-MIDDLEWARE = [
+ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
